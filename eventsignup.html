@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>好日碰面活動報名</title>
+<meta name="claude:search" content="活動報名網站範例（event registration demo），類似活動售票平台。可以依類別、縣市、日期、費用找活動，用同一份個人資料表線上報名，拿到有 QR Code 的票券，也有主辦後台可以看名單、報到、匯出名單和新增活動。粉彩色系的園遊會插畫風格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── 顏色與基本設定：想換色，改這一段就好 ── */
+:root{color-scheme:light;
+  --ink:#2b4257;--soft:#566b7d;--line:#dfe8ec;--white:#fff;
+  --sky:#d3edf8;--sun:#fff0b8;--peach:#ffdccb;--pink:#fcdbe4;--mint:#d2f0de;--lilac:#e3dcf7;
+  --go:#ffb8a2;--go2:#ffa287;--deep:#b2442a;
+  --head:"Huninn","jf-openhuninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.3;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+p{margin:0}ul,ol{margin:0;padding:0;list-style:none}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}
+@media(max-width:600px){.in{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--sun);font-size:14px;font-weight:500;padding:6px 16px;text-align:center}
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 24px/1 var(--head);margin-right:auto;white-space:nowrap}
+.logo svg{width:42px;height:30px;flex:none}
+.top nav{display:flex;gap:4px}
+.top nav a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;text-decoration:none;font-weight:500;white-space:nowrap;transition:background .2s}
+.top nav a:hover{background:var(--sky)}
+.top nav a[aria-current]{background:var(--peach)}
+.top nav b{background:var(--ink);color:#fff;font-size:13px;line-height:22px;min-width:22px;border-radius:11px;text-align:center;padding:0 6px}
+@media(max-width:600px){
+  .top .in{flex-wrap:wrap;gap:0;padding-top:10px}
+  .logo{width:100%;font-size:22px}
+  .top nav{width:100%;justify-content:space-between;margin:4px -8px 6px;width:calc(100% + 16px)}
+  .top nav a{padding:0 12px}
+}
+</style>
+<div class="note">本網頁僅為自製範例網頁，非正式活動網站</div>
+<header class="top"><div class="in">
+  <a class="logo" href="#home"><svg viewBox="0 0 42 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffd66b"/><circle cx="27" cy="15" r="14" fill="#ff9f86" fill-opacity=".85"/><path d="M15 17q6 6 12 0" fill="none" stroke="#2b4257" stroke-width="2.4" stroke-linecap="round"/></svg>好日碰面</a>
+  <nav aria-label="主選單">
+    <a href="#home" data-n="home">找活動</a>
+    <a href="#tickets" data-n="tickets">我的票券 <b id="cnt" hidden></b></a>
+    <a href="#admin" data-n="admin">主辦後台</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--sky);overflow:hidden}
+.hero .in{padding-top:clamp(32px,5vw,60px);position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.2}
+.hero p{margin-top:12px;font-size:17px;max-width:42em}
+.find{display:flex;align-items:center;margin-top:24px;max-width:620px;background:#fff;border-radius:32px;padding:6px;border:2px solid var(--ink)}
+.find:focus-within{outline:3px solid var(--go2);outline-offset:2px}
+.find input{flex:1;border:0;background:none;outline:0;height:48px;padding:0 8px 0 18px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 26px;border-radius:26px;border:2px solid transparent;background:var(--go);font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--go2);transform:translateY(-2px)}
+.btn.sub{background:#fff;border-color:var(--ink)}
+.btn.sub:hover{background:var(--sun)}
+.btn.sm{min-height:44px;padding:4px 18px;font-size:15px}
+.btn[disabled]{background:#e8edf0;color:var(--soft);cursor:not-allowed;transform:none}
+.fair{display:block;width:100%;height:clamp(190px,25vw,340px);margin-top:clamp(-70px,-3vw,-10px)}
+@media(max-width:900px){.fair{margin-top:12px}}
+@media(max-width:600px){.find .btn{padding:8px 18px}.sel{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.sel select{padding:8px 26px 8px 10px;background-position:right 10px center}}
+.flag{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes sway{from{transform:skewY(-5deg)}to{transform:skewY(6deg)}}
+</style>
+<section id="v-home">
+<div class="hero">
+  <div class="in">
+    <h1 tabindex="-1">挑個好日子，<wbr>出門碰面吧</h1>
+    <p>課程、市集、音樂、戶外活動都在這裡。資料填一次，之後報名會自動帶入。</p>
+    <form class="find" id="find" role="search"><input id="q" type="search" placeholder="搜尋活動、地點或主辦單位" aria-label="搜尋活動"><button class="btn">搜尋</button></form>
+  </div>
+  <svg class="fair" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="fair"></svg>
+</div>
+
+<style>
+.days{background:#c5ead3;padding:18px 0 24px}
+.days h2{font-size:20px;margin-bottom:10px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scroll-snap-type:x proximity}
+.strip button{flex:none;scroll-snap-align:start;width:78px;border:2px solid transparent;border-radius:16px;background:#fff;padding:0 0 8px;overflow:hidden;line-height:1.25;transition:transform .2s}
+.strip button:hover{transform:translateY(-3px)}
+.strip small{display:block;background:var(--peach);font-size:13px;font-weight:500;padding:4px 0;margin-bottom:6px}
+.strip b{display:block;font:400 28px/1.1 var(--head)}
+.strip i{font-style:normal;font-size:13px;color:var(--soft)}
+.strip .we i{color:var(--deep);font-weight:700}
+.strip [aria-pressed=true]{border-color:var(--ink);background:var(--sun)}
+.strip [aria-pressed=true] small{background:var(--go)}
+.list{padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid transparent;background:var(--c,#edf2f4);font-weight:500}
+.chips button:hover{border-color:var(--soft)}
+.chips [aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.sel{display:flex;flex-wrap:wrap;gap:8px}
+select,.f input,.f textarea{border:1.5px solid #9fb1bd;border-radius:12px;background:#fff;min-height:46px;padding:8px 14px;font-size:16px}
+select{appearance:none;padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232b4257' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.found{margin:20px 0 14px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;color:var(--soft)}
+.link{border:0;background:none;padding:8px 0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.link:hover{color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* 活動卡：做成一張可以撕的票 */
+.tk{display:flex;flex-direction:column;text-decoration:none;background:var(--c);border-radius:20px;transition:transform .25s;
+  -webkit-mask:radial-gradient(circle 11px at 0 calc(100% - 78px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 78px),#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 calc(100% - 78px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 78px),#0000 98%,#000) right/51% 100% no-repeat}
+.tk:hover{transform:translateY(-6px)}
+.tk:focus-visible{outline-offset:-4px}
+.pic{position:relative;display:block;overflow:hidden;border-radius:20px 20px 0 0}
+.pic svg{display:block;width:100%;height:auto;aspect-ratio:16/9;transition:transform .4s}
+.tk:hover .pic svg{transform:scale(1.04)}
+.st{position:absolute;left:12px;top:12px;background:#fff;border-radius:14px;font-size:14px;line-height:28px;font-weight:700;padding:0 12px}
+.st.hot{color:var(--deep)}.st.full{background:var(--ink);color:#fff}
+.tk .tx{padding:14px 20px 16px;flex:1}
+.tk .d{font-size:15px;font-weight:700}
+.tk h3{font-size:21px;margin:4px 0 6px}
+.tk .p{font-size:15px;color:#435a6d}
+.tk .ft{height:78px;margin:0 20px;border-top:2px dashed #fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tk .ft b{font:400 23px/1 var(--head)}
+.tk .ft span{font-size:15px;font-weight:500}
+.none{background:var(--sun);border-radius:20px;padding:28px;max-width:560px}
+.none h2,.none h3{font-size:22px;margin-bottom:6px}
+.none .btn{margin-top:16px}
+</style>
+<div class="days"><div class="in">
+  <h2>哪一天有空？</h2>
+  <div class="strip" id="strip"></div>
+</div></div>
+<div class="list in">
+  <div class="bar">
+    <div class="chips" id="chips" role="group" aria-label="活動類別"></div>
+    <div class="sel">
+      <select id="city" aria-label="縣市"></select>
+      <select id="fee" aria-label="費用"><option value="">全部費用</option><option value="free">免費</option><option value="pay">付費</option></select>
+      <select id="sort" aria-label="排序"><option value="date">日期最近</option><option value="hot">最多人報名</option><option value="low">費用最低</option></select>
+    </div>
+  </div>
+  <div class="found" aria-live="polite"><span id="found"></span><button class="link" id="clear" hidden>清除條件</button></div>
+  <div class="grid" id="grid"></div>
+</div>
+</section>
+
+<style>
+main{min-height:60vh}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px;margin-top:16px}
+.back:hover{color:var(--deep)}
+/* 活動內頁 */
+.ehead{background:var(--c);padding-bottom:clamp(28px,4vw,48px)}
+.ehead .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);align-items:center}
+.ehead .back{grid-column:1/-1;margin-bottom:8px;justify-self:start}
+.ehead .cover{border-radius:24px;overflow:hidden;background:#fff}
+.ehead .cover svg{display:block;width:100%;height:auto}
+.ehead h1{font-size:clamp(28px,3.6vw,42px);margin:10px 0 18px}
+.tag{display:inline-block;background:#fff;border-radius:14px;padding:0 14px;line-height:30px;font-size:15px;font-weight:700}
+.facts{display:grid;gap:10px}
+.facts div{display:grid;grid-template-columns:4.5em minmax(0,1fr)}
+.facts dt{font-weight:700}.facts dd{margin:0}dl{margin:0}
+.ebody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(28px,5vw,64px);align-items:start;padding:clamp(32px,4vw,56px) 0 clamp(56px,7vw,96px)}
+.ebody h2{font-size:26px;margin:36px 0 12px}.ebody h2:first-child{margin-top:0}
+.ebody p+p{margin-top:12px}.ebody .t{max-width:42em}
+.flow li{display:grid;grid-template-columns:4.5em minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+.flow b{font:400 18px/1.55 var(--head)}
+.dots li{padding-left:20px;position:relative;margin-top:8px}
+.dots li::before{content:"";position:absolute;left:2px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--go2)}
+.buy{position:sticky;top:92px;border:2px solid var(--ink);border-radius:24px;padding:24px;background:#fff}
+.buy h2{font-size:22px;margin:0 0 12px}
+.opt{display:grid;gap:10px}
+.opt label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;min-height:56px}
+.opt label:hover{border-color:var(--soft)}
+.opt label:has(:checked){border-color:var(--ink);background:var(--sun)}
+.opt span{flex:1}.opt b{font:400 20px/1 var(--head);white-space:nowrap}
+input[type=radio],input[type=checkbox]{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid #7d919f;border-radius:7px;background:#fff center/16px no-repeat;padding:0;min-height:0;cursor:pointer}
+input[type=radio]{border-radius:50%}
+input:checked[type=radio]{border:7px solid var(--ink)}
+input:checked[type=checkbox]{border-color:var(--ink);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.4 3.4L13 5'/%3E%3C/svg%3E")}
+.qty{display:flex;align-items:center;justify-content:space-between;margin:16px 0}
+.qty div{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:22px;line-height:1}
+.qty button:hover:not(:disabled){background:var(--sun)}.qty button:disabled{border-color:var(--line);color:#9fb1bd;cursor:not-allowed}
+.qty output{min-width:36px;text-align:center;font:400 22px/1 var(--head)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:14px;margin-bottom:14px}
+.sum b{font:400 28px/1 var(--head)}
+.wide{width:100%}
+.meter{height:10px;border-radius:5px;background:#e9eff2;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:var(--go2);border-radius:5px}
+.tiny{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.ehead .in,.ebody{grid-template-columns:minmax(0,1fr)}.ehead h1{margin-top:18px}.ehead .tag{margin-top:20px}.ehead h1{margin-top:10px}.buy{position:static;grid-row:1}}
+/* 報名表 */
+.page{padding:0 0 clamp(56px,7vw,96px)}
+.page>h1{font-size:clamp(30px,4vw,40px);margin:8px 0 6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 28px}
+.steps li{border-top:8px solid #e6edf0;padding-top:8px;font-weight:500;color:var(--soft);border-radius:4px 4px 0 0}
+.steps .on{border-color:var(--go2);color:var(--ink);font-weight:700}
+.steps .ok{border-color:#9fd9b6;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.two h2{font-size:22px;margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0 0 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+legend{font:400 22px/1.3 var(--head);padding:0;margin-bottom:14px}
+.f{display:block}.f.w{grid-column:1/-1}
+.f>span{display:block;font-weight:700;margin-bottom:6px}
+.f>span small{font-weight:400;color:var(--soft);font-size:14px}
+.f input,.f select,.f textarea{width:100%}.f textarea{min-height:96px;resize:vertical}
+.f em,.ck em{display:block;font-style:normal;font-size:14px;font-weight:500;color:#a8321a;margin-top:4px}
+.bad input,.bad select{border-color:#c2452a;background-color:#fff4f0}
+.ck{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.side{background:var(--c);border-radius:20px;overflow:hidden;position:sticky;top:92px}
+.side svg{display:block;width:100%;height:auto}
+.side>div{padding:18px 22px 22px}.side h3{font-size:20px;margin-bottom:8px}
+.side .sum{border-color:#fff;margin:14px 0 0}
+.rows div{display:grid;grid-template-columns:8em minmax(0,1fr);padding:11px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--soft)}.rows dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-row:1}.side svg{display:none}}
+@media(max-width:560px){fieldset{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 100%}.rows div{grid-template-columns:6.5em minmax(0,1fr)}}
+/* 我的票券 */
+.yay{background:var(--mint);border-radius:20px;padding:20px 24px;margin:16px 0 24px}
+.yay h2{font-size:24px;margin-bottom:4px}
+.mine{display:grid;gap:22px;margin-top:24px}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 236px;background:var(--c);border-radius:24px}
+.pass>div{padding:24px 28px}
+.pass .r{border-left:2px dashed #fff;display:grid;justify-items:center;align-content:center;gap:8px;position:relative}
+.pass .r::before,.pass .r::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#fff}
+.pass .r::before{top:-12px}.pass .r::after{bottom:-12px}
+.qr{background:#fff;border-radius:14px;padding:12px;width:148px}.qr svg{display:block;width:100%;height:auto}
+.code{font:400 21px/1.2 var(--head)}
+.pass h2{font-size:24px;margin:2px 0 14px}
+.pass .facts{gap:4px}.pass .acts{margin-top:18px}.pass .acts .btn{flex:0 1 auto}
+.pass.off{background:#edf1f3}
+@media(max-width:700px){.pass{grid-template-columns:minmax(0,1fr)}.pass>div{padding:22px}.pass .r{border-left:0;border-top:2px dashed #fff}.pass .r::before{top:-13px;left:-12px}.pass .r::after{top:-13px;bottom:auto;left:auto;right:-12px}}
+/* 主辦後台 */
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--lilac);border-radius:20px;margin:20px 0 28px}
+.kpi div{padding:18px 24px}.kpi div+div{border-left:2px dashed #fff}
+.kpi b{display:block;font:400 clamp(28px,4vw,40px)/1.2 var(--head)}
+@media(max-width:560px){.kpi div{padding:14px}.kpi span{font-size:14px}}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.hd h1{font-size:clamp(30px,4vw,40px)}
+.evs li{display:grid;grid-template-columns:112px minmax(0,1.5fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.evs .th{border-radius:12px;overflow:hidden}.evs svg{display:block;width:100%;height:auto}
+.evs h2{font-size:19px}
+@media(max-width:760px){.evs li{grid-template-columns:84px minmax(0,1fr);gap:8px 14px}.evs li>:nth-child(n+3){grid-column:1/-1}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 10px}
+.tools input{flex:1 1 220px;border:1.5px solid #9fb1bd;border-radius:22px;min-height:44px;padding:0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:var(--lilac);font-weight:700;white-space:nowrap}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+th,td{padding:10px 14px}td{border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.arr{min-height:44px;border-radius:22px;border:1.5px solid #9fb1bd;background:#fff;padding:0 16px;font-weight:500;white-space:nowrap}
+.arr:hover{background:var(--sun)}.arr[aria-pressed=true]{background:var(--mint);border-color:var(--mint);font-weight:700}
+.me{background:#fffaf0}
+@media(max-width:700px){thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0;grid-column:1}td:first-child{font-weight:700}td:last-child{grid-column:2;grid-row:1/span 3;align-self:center}}
+/* 對話框、提示 */
+dialog{border:0;border-radius:24px;padding:28px;max-width:min(480px,calc(100% - 32px));color:var(--ink)}
+dialog::backdrop{background:#2b425799}
+dialog h2{font-size:23px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);opacity:0;background:var(--ink);color:#fff;border-radius:24px;padding:11px 24px;font-weight:500;z-index:50;transition:.3s;max-width:calc(100% - 32px);pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+footer{background:var(--peach);padding:28px 0 32px}
+footer p{max-width:46em}footer b{font:400 21px/1.6 var(--head)}
+</style>
+<main id="view" hidden></main>
+<footer><div class="in"><b>好日碰面</b><p>這是活動報名網站的製作範例，活動、主辦單位、地點與名單都是虛構的。你填的資料只會存在這台裝置的瀏覽器，不會送出，也不會收費。</p></div></footer>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+/* ═════════ 1. 活動資料：要改活動，改這裡 ═════════
+   w = 幾週後、d = 星期幾（1=一 … 7=日），日期會自動往後推，範例不會過期。
+   cap = 名額、seed = 範例已報名人數、t = 票種［名稱, 價格］ */
+const CAT={課程:'var(--sky)',市集:'var(--sun)',音樂:'var(--lilac)',戶外:'var(--mint)',講座:'var(--peach)',親子:'var(--pink)'};
+const EVENTS=[
+{id:'coffee',pic:'coffee',cat:'課程',title:'在家也能沖好咖啡：手沖入門課',w:1,d:6,s:'14:00',e:'16:30',city:'臺北市',place:'大安區・小晴咖啡教室',host:'小晴咖啡',cap:16,seed:13,t:[['單人票',880],['自備濾杯',780]],
+ desc:['買了濾杯和手沖壺，味道卻總是不穩定？這堂課從磨豆的粗細開始，一步一步練習水溫、水量和時間。','每個人都有自己的器具，會親手沖三次，邊喝邊調整。沒有經驗也可以參加。'],flow:[['14:00','認識器具與咖啡豆'],['14:30','老師示範與第一次沖煮'],['15:15','調整粗細、水溫，再沖兩次'],['16:10','一起試喝與提問']],tip:['器具和咖啡豆現場都有，自備濾杯可以選折扣票種','會喝到約兩杯咖啡，對咖啡因敏感請留意','請提早 10 分鐘到場']},
+{id:'market',pic:'market',cat:'市集',title:'巷口手作市集',w:1,d:7,s:'11:00',e:'18:00',city:'臺中市',place:'西區・綠蔭廣場',host:'巷口選物社',cap:80,seed:52,t:[['免費入場',0]],
+ desc:['三十個手作攤位聚在樹蔭下，有陶器、布包、植物染、手工餅乾和小農果醬。','事先報名可以在服務台領一個帆布小袋，送完為止。下午還有兩場免費的示範活動。'],flow:[['11:00','市集開始、服務台領小袋'],['14:00','植物染示範'],['15:30','皮件縫線示範'],['18:00','市集結束']],tip:['部分攤位只收現金','歡迎牽繩的狗狗一起來','下雨會移到廣場旁的廊道']},
+{id:'picnic',pic:'picnic',cat:'音樂',title:'草地野餐音樂會',w:2,d:6,s:'15:30',e:'18:30',city:'臺南市',place:'安平區・河岸草坪',host:'慢慢聽工作室',cap:60,seed:55,t:[['單人票',350],['學生票',250]],
+ desc:['帶一塊野餐墊，坐在草地上聽三組木吉他演出，從下午一直聽到太陽下山。','現場有輕食和飲料攤，也可以自己帶食物。'],flow:[['15:30','入場、找位子'],['16:00','第一組演出'],['16:50','第二組演出'],['17:40','第三組演出']],tip:['請自備野餐墊','草地傍晚會起風，記得帶外套','垃圾請帶走或分類丟棄']},
+{id:'hike',pic:'hike',cat:'戶外',title:'淺山步道慢慢走',w:2,d:7,s:'08:00',e:'12:00',city:'新北市',place:'新店區・步道入口涼亭',host:'週日散步隊',cap:24,seed:9,t:[['免費參加',0]],
+ desc:['一條約五公里、坡度平緩的步道，走走停停，沿路認識常見的樹和鳥。','速度會配合走得最慢的人，第一次爬山也不用擔心。'],flow:[['08:00','集合、暖身'],['08:20','出發'],['10:00','觀景平台休息'],['12:00','回到入口解散']],tip:['請穿防滑的鞋子','自備至少 1 公升的水和簡單點心','大雨特報會延期，前一天傍晚通知']},
+{id:'phone',pic:'phone',cat:'講座',title:'手機拍出好照片：構圖與光線',w:2,d:4,s:'19:00',e:'21:00',city:'高雄市',place:'鹽埕區・港邊共學空間',host:'港邊共學',cap:40,seed:28,t:[['一般票',200]],
+ desc:['不用買相機，先把手機用好。講師會用同一個場景拍給你看，構圖和光線差一點，照片就差很多。','後半段開放大家拿自己的照片來討論。'],flow:[['19:00','三個最好用的構圖'],['19:50','看懂光線方向'],['20:20','學員照片討論']],tip:['請把手機充飽電','想被討論的照片，請先選好三張']},
+{id:'clay',pic:'clay',cat:'親子',title:'親子陶土課：捏一個自己的碗',w:3,d:6,s:'10:00',e:'12:00',city:'桃園市',place:'中壢區・泥巴實驗室',host:'泥巴實驗室',cap:12,seed:12,t:[['一大一小',990]],
+ desc:['爸媽和小朋友一起用手捏陶，做出一個可以真的拿來吃飯的碗。','作品需要上釉燒製，大約四週後可以來拿，也可以付運費寄到家。'],flow:[['10:00','認識陶土、揉土'],['10:30','捏出碗的形狀'],['11:20','刻花紋、選釉色']],tip:['適合 5 歲以上的小朋友','請穿不怕弄髒的衣服','名額以一大一小為一組']},
+{id:'flower',pic:'flower',cat:'課程',title:'水彩花草午後',w:3,d:7,s:'13:30',e:'16:30',city:'臺北市',place:'士林區・樹影畫室',host:'樹影畫室',cap:14,seed:6,t:[['單人票（含材料）',1200]],
+ desc:['看著桌上的鮮花，用水彩畫出一張明信片大小的花草。老師會帶你從調色和水分開始。','不會畫畫也沒關係，這堂課在意的是放鬆，不是像不像。'],flow:[['13:30','調色與暈染練習'],['14:20','畫葉子和花瓣'],['15:20','完成自己的作品']],tip:['畫具和紙都由畫室準備','現場提供圍裙和熱茶']},
+{id:'star',pic:'star',cat:'戶外',title:'山上看星星',w:4,d:6,s:'19:00',e:'21:30',city:'南投縣',place:'仁愛鄉・山腰露營地',host:'抬頭看社',cap:30,seed:21,t:[['一般票',450],['12 歲以下',250]],
+ desc:['關掉手電筒，等眼睛習慣黑暗之後，星星會比你想的多很多。','現場有兩台望遠鏡輪流看，解說員會用雷射筆帶大家認星座。'],flow:[['19:00','集合、認識器材'],['19:30','用肉眼認星座'],['20:15','望遠鏡輪流觀看']],tip:['山上晚上很冷，請帶厚外套','請準備有紅光模式的手電筒','雲太多時會改成室內解說，費用減半']},
+{id:'band',pic:'band',cat:'音樂',title:'小地方唱大聲：獨立樂團之夜',w:4,d:5,s:'20:00',e:'22:30',city:'臺北市',place:'萬華區・地下室音樂空間',host:'地下室音樂空間',cap:70,seed:41,t:[['預售票',500],['學生票',400]],
+ desc:['三組剛發行第一張作品的樂團，在一個離舞台只有三公尺的小空間裡演出。','演出結束後樂手會留下來聊天，現場也有作品可以買。'],flow:[['19:30','開放入場'],['20:00','第一組'],['20:50','第二組'],['21:40','第三組']],tip:['全場站席','音量較大，現場提供免費耳塞','持學生票請帶學生證']},
+{id:'books',pic:'books',cat:'市集',title:'二手書交換日',w:5,d:6,s:'13:00',e:'17:00',city:'臺中市',place:'北區・轉角閱覽室',host:'轉角閱覽室',cap:50,seed:18,t:[['免費參加',0]],
+ desc:['帶來幾本書，就換走幾本書。在書裡夾一張小紙條，寫下你為什麼喜歡它，讓下一個人看到。','沒有書可以換也歡迎來逛，現場有沙發和熱茶。'],flow:[['13:00','登記帶來的書'],['14:00','自由交換'],['16:00','五分鐘好書推薦，自由上台']],tip:['每人最多帶 10 本','教科書、雜誌和破損的書恕不收']},
+{id:'plant',pic:'plant',cat:'講座',title:'植物為什麼又枯了：室內養護講座',w:5,d:3,s:'19:30',e:'21:00',city:'臺南市',place:'中西區・老屋植物店',host:'老屋植物店',cap:25,seed:22,t:[['含一盆小植物',300]],
+ desc:['澆太多水、光線不夠、忘記通風，這三件事解決了，大部分的植物都能活得好好的。','可以帶狀況不好的植物來，或是帶照片，講師會一起找原因。'],flow:[['19:30','光線、水、通風'],['20:20','植物看診時間'],['20:50','選一盆帶回家']],tip:['帶植物來請用袋子包好','有長蟲的植物請改帶照片']},
+{id:'game',pic:'game',cat:'親子',title:'週日桌遊下午',w:6,d:7,s:'14:00',e:'17:00',city:'高雄市',place:'左營區・骰子屋',host:'骰子屋',cap:32,seed:11,t:[['大人',250],['12 歲以下',150]],
+ desc:['十幾款適合全家玩的桌遊，每桌都有人教規則，不用先做功課。','一個人來也可以，現場會幫忙湊桌。'],flow:[['14:00','分桌、暖身小遊戲'],['14:40','自由選遊戲'],['16:30','全場猜謎，送小禮物']],tip:['建議 6 歲以上','飲料請放在桌邊的小架子']}
+];
+
+/* ═════════ 2. 插圖 ═════════ */
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const L=(d,s,w=4)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const E=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
+// 條紋棚攤位
+function stall(x,base,w,h,a,b,goods){const n=6,s=w/n,top=base-h;let o=E(x+w/2,base,w*.58,8,'#2b425722')+R(x+8,top+10,7,h-10,'#c99b78')+R(x+w-15,top+10,7,h-10,'#b98a68');
+ o+=R(x+15,top+20,w-30,h*.5,'#fff7ea');for(let i=0;i<n;i++){const c=i%2?b:a;o+=P(`M${x+w*.08+i*s*.84} ${top-26}h${s*.84}L${x+(i+1)*s} ${top+18}a${s/2} ${s/2} 0 0 1 ${-s} 0z`,c)}
+ o+=R(x+2,base-h*.42,w-4,h*.42,'#f3c9a4',5)+R(x+2,base-h*.42,w-4,9,'#e2ad83',4);const gc=goods||['#ff9f86','#8ccfa8','#ffd66b','#b7a6e6'];gc.forEach((c,i)=>o+=C(x+w*(.2+i*.2),base-h*.42-9,10,c));return o}
+const tree=(x,y,k,c='#8fcfa7',d='#73bb90')=>`<g transform="translate(${x} ${y}) scale(${k})">${E(0,0,34,6,'#2b425722')}${R(-5,-44,10,44,'#b98a68',3)}${C(0,-78,40,c)}${C(24,-58,24,d)}${C(-24,-56,22,c)}${C(-10,-92,12,'#ffffff44')}</g>`;
+const who=(x,y,k,c,h='#5b4636',s='#f8cfae')=>`<g transform="translate(${x} ${y}) scale(${k})">${E(0,0,17,4,'#2b425722')}${R(-9,-26,7,26,'#5f7a90',3)}${R(2,-26,7,26,'#546d82',3)}${P('M-15-24q0-36 15-36t15 36z',c)}${C(0,-70,12,s)}${P('M-13-69a13 13 0 0 1 26 0q-7-7-13-6t-13 6z',h)}</g>`;
+const bunting=(x1,x2,y,sag,n,cs)=>{let o=L(`M${x1} ${y}Q${(x1+x2)/2} ${y+sag*2} ${x2} ${y}`,'#7d919f',2);for(let i=0;i<n;i++){const t=(i+.5)/n,x=x1+(x2-x1)*t,yy=y+4*sag*t*(1-t);o+=P(`M${x-11} ${yy}h22l-11 22z`,cs[i%cs.length])}return o};
+const FLAGS=['#ff9f86','#ffd66b','#8ccfa8','#b7a6e6','#7fc4e2'];
+const cup=(x,y,c)=>P(`M${x} ${y}h54v18q0 24-27 24t-27-24z`,c)+L(`M${x+54} ${y+6}q18 0 16 14t-20 12`,c,6)+E(x+27,y,27,6,'#8a5a3c');
+const note=(x,y,c,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${E(0,0,10,7,c)}${L('M9-2V-38q14 4 14 18',c,5)}</g>`;
+const star=(x,y,r)=>P(`M${x} ${y-r}q${r*.15} ${r*.85} ${r} ${r}q${-r*.85} ${r*.15} ${-r} ${r}q${-r*.15} ${-r*.85} ${-r} ${-r}q${r*.85} ${-r*.15} ${r} ${-r}z`,'#fffbe6');
+const PIC={
+coffee:()=>R(0,0,480,270,'#c3e5f4')+R(300,24,132,130,'#fff',10)+R(310,34,112,110,'#fdeab0',6)+C(382,74,20,'#ffd66b')+L('M366 34v110M310 90h112','#fff',6)+R(0,204,480,66,'#f3c9a4')+R(0,204,480,8,'#e2ad83')
+ +E(196,206,70,7,'#2b425722')+P('M158 146h76l12 48q2 12-10 12h-80q-12 0-10-12z','#ffffffb8')+P('M151 176h90l5 18q2 12-10 12h-80q-12 0-10-12z','#9a6748')+P('M138 84h116l-34 50h-48z','#fff')+P('M200 84h54l-34 50h-20z','#e8eef1')+R(156,132,80,12,'#ff9f86',6)+E(196,84,58,9,'#8a5a3c')+L('M196 144v22','#8a5a3c',4)
+ +P('M54 116h64l12 74q2 14-12 14h-64q-14 0-12-14z','#7ea9c0')+P('M54 116h22l-6 88h-16q-14 0-12-14z','#96bed2')+R(50,104,72,12,'#6b95ac',6)+C(86,98,7,'#2b4257')+L('M122 176q26-10 22-60t30-58','#7ea9c0',9)+L('M44 128q-30 10-10 56','#6b95ac',9)
+ +E(338,208,56,7,'#2b425722')+cup(308,164,'#ff9f86')+L('M322 146q-8-10 0-20t0-20M344 146q-8-10 0-20t0-20','#fff',4),
+market:()=>R(0,0,480,270,'#ffe9a0')+C(408,56,28,'#fff6d2')+P('M0 150q120-60 250-20t230-10v150H0z','#d5ebb0')+R(0,212,480,58,'#bfe0a4')+bunting(-10,250,22,18,8,FLAGS)+bunting(240,490,22,18,8,FLAGS)+stall(34,232,124,104,'#ff9f86','#fff')+stall(180,240,124,112,'#7fc4e2','#fff')+stall(326,232,124,104,'#b7a6e6','#fff'),
+picnic:()=>R(0,0,480,270,'#dcd2f5')+C(372,96,42,'#ffcf8a')+P('M0 164q110-46 236-12t244-14v132H0z','#bfe3c4')+P('M0 206q160-30 480-4v68H0z','#a5d6b0')+P('M44 226l70-24h300l30 34-70 26H92z','#fff')+P('M44 226l70-24h70l-40 60H92zM254 202h70l12 60h-90z','#ffb3a8')
+ +`<g transform="translate(196 196) rotate(-32)">${E(0,6,56,12,'#2b425722')}${R(40,-12,120,15,'#9a6748',4)}${R(156,-18,34,27,'#7d5038',5)}${P('M-52-6q0-38 34-36 14 1 22 10 8-9 22-8 28 2 28 34t-28 34q-14 1-22-8-8 9-22 10-34 2-34-36z','#f0a860')}${C(8,-5,14,'#6e4630')}${R(-34,-15,7,20,'#7d5038',2)}${L('M-30-9H184M-30-5H184M-30-1H184','#fff3dc',1.4)}</g>`
+ +R(330,186,62,40,'#d49a68',6)+R(330,186,62,9,'#bd8352',4)+L('M338 188q23-46 46 0','#bd8352',6)+C(350,184,8,'#ff9f86')+C(368,182,9,'#ffd66b')+note(300,90,'#8b78c9',1.1)+note(250,62,'#ff9f86',.9)+note(92,96,'#8b78c9',.9),
+hike:()=>R(0,0,480,270,'#cdeef0')+C(96,64,28,'#ffe08a')+P('M330 60q22-22 44-4 24-10 34 10h-92q2-8 14-6z','#fff')+P('M150 180L262 52l54 60 40-34 124 128v64H100z','#a9d9c4')+P('M262 52l28 31-16 14-12-12-22 14-10-8z','#fff')+P('M262 52l54 60 40-34 124 128v64H300z','#93cbb3')+P('M0 176q120-50 250 0t230-8v102H0z','#9fd6a6')+P('M0 224q150-40 480-4v50H0z','#83c592')
+ +P('M196 270q-6-34 46-44t20-30-10-22h12q40 14 10 36t-34 60z','#fbe5b8')+tree(64,226,.9)+tree(410,216,.8)+tree(446,232,1)+L('M262 52V22','#8a5a3c',4)+P('M262 22l28 9-28 10z','#ff9f86')+who(214,250,.82,'#ff9f86')+who(248,240,.74,'#ffd66b','#3d3a44'),
+phone:()=>R(0,0,480,270,'#ffd3bd')+C(80,58,96,'#ffe1d1')+C(424,226,110,'#ffc7ac')+`<g transform="translate(248 138) rotate(-9)">${R(-142,-74,296,164,'#2b425722',26)}${R(-150,-84,296,164,'#2b4257',26)}${R(-136,-70,268,136,'#bfe4f2',12)}${C(74,-30,18,'#ffe08a')}${P('M-136 40q60-70 104-34t70-28 94 40v36q0 12-12 12h-244q-12 0-12-12z','#8fcfa7')}${P('M-136 52q90-30 268-6v8q0 12-12 12h-244q-12 0-12-12z','#6fb98e')}${L('M-46-70V66M44-70V66M-136-25H132M-136 20H132','#ffffffaa',2)}${L('M-26-26v-14h14M24-26v-14H10M-26 14v14h14M24 14v14H10','#fff',4)}${R(134,-22,6,44,'#577089',3)}</g>`+C(62,214,26,'#fff')+C(62,214,18,'#ff9f86'),
+clay:()=>R(0,0,480,270,'#fbd0dc')+R(36,66,200,10,'#e2ad83',4)+R(56,30,34,36,'#8ccfa8',8)+P('M112 66q-12-24 4-38h24q16 14 4 38z','#fff')+R(168,40,44,26,'#ffd66b',8)+C(396,64,34,'#fde6ec')+R(0,214,480,56,'#eebd97')+R(0,214,480,8,'#dda77e')
+ +E(250,222,112,10,'#2b425722')+R(222,196,56,24,'#8aa0b0',4)+E(250,194,104,15,'#a9bcc9')+E(250,189,104,14,'#c4d3dc')+P('M176 124q6 64 48 64h52q42 0 48-64z','#d98e6c')+P('M250 124h74q-6 64-48 64h-26z','#c97b59')+E(250,124,74,15,'#b56a4a')+E(250,127,60,9,'#96523a')+L('M194 150q14-10 28 0t28 0 28 0 28 0','#fff3e6',4)
+ +P('M364 214q-6-30 14-38h36q20 8 14 38z','#fff')+R(376,164,40,14,'#e8eef1',5)+L('M388 164l-10-44M402 164l6-50','#9a6748',5)+P('M372 122l12-4-4-22q-14 6-8 26z','#7ea9c0')+C(409,108,9,'#ff9f86')+E(92,218,38,6,'#2b425722')+P('M56 216q-4-34 36-36t38 36z','#d98e6c'),
+flower:()=>R(0,0,480,270,'#c9e8f5')+`<g transform="translate(212 138) rotate(-5)">${R(-112,-96,236,204,'#2b425718',6)}${R(-118,-102,236,204,'#fff',6)}${L('M0 84Q-6 20 4-30M0 50q-30-6-46-30M2 30q26-4 38-26','#7cc295',6)}${P('M-46 20q-26-2-30-24 26-4 34 20zM40 4q4-26 28-28 2 26-22 32z','#9ad8b0')}${[0,60,120,180,240,300].map(a=>`<ellipse cx="4" cy="-62" rx="17" ry="28" fill="${a%120?'#ffb3a8':'#ff9f86'}" fill-opacity=".85" transform="rotate(${a} 4 -36)"/>`).join('')}${C(4,-36,13,'#ffd66b')}${C(-66,-60,10,'#b7a6e666')}${C(78,60,14,'#7fc4e255')}</g>`
+ +P('M344 246q-26-60 34-84t84 26-6 70-112-12z','#f3c9a4')+C(384,232,12,'#c9e8f5')+C(392,192,14,'#ff9f86')+C(428,188,13,'#ffd66b')+C(448,216,12,'#8ccfa8')+C(424,238,12,'#b7a6e6')+`<g transform="translate(372 96) rotate(38)">${R(-70,-5,112,10,'#9a6748',5)}${R(40,-6,20,12,'#c4d3dc',2)}${P('M60-7q26 0 34 7-10 8-34 7z','#ff9f86')}</g>`,
+star:()=>R(0,0,480,270,'#b9b8e6')+C(70,60,170,'#c5c3ec')+C(388,64,28,'#fff3c4')+C(400,56,24,'#b9b8e6')+[[54,42,9],[118,92,6],[176,36,8],[236,78,6],[300,34,9],[330,110,6],[446,128,8],[36,128,6],[272,130,5]].map(a=>star(...a)).join('')+L('M118 92l58-56 60 42 64-44','#ffffff88',2)+P('M0 196q90-62 190-14t290-26v114H0z','#9a9bd3')+P('M0 232q150-34 480-8v46H0z','#8183c0')
+ +E(196,244,60,7,'#2b425733')+L('M196 176l-34 66M196 176l34 66M196 176v66','#5f5748',7)+`<g transform="translate(196 164) rotate(-34)">${R(-62,-14,46,28,'#f7f4ff',5)}${R(-20,-19,74,38,'#ffb3a8',6)}${R(50,-24,24,48,'#ff9f86',6)}${R(-76,-8,16,16,'#2b4257',4)}${R(-20,4,74,15,'#ef9484',5)}</g>`+who(118,248,.95,'#ffd66b','#3d3a44')+who(300,250,.8,'#8ccfa8'),
+band:()=>R(0,0,480,270,'#d6caf3')+P('M120-10l-90 240h210zM360-10l-120 240h230z','#ece5fb')+R(0,222,480,48,'#a48fd6')+R(0,222,480,8,'#b9a7e3')+R(38,92,104,132,'#4a5c78',10)+C(90,128,20,'#90a4bb')+C(90,128,9,'#2b4257')+C(90,182,32,'#90a4bb')+C(90,182,14,'#2b4257')+L('M280 232V120','#5f7a90',7)+E(280,232,44,7,'#5f7a90')+L('M280 122l-34-24','#5f7a90',7)
+ +`<g transform="translate(228 82) rotate(-38)">${R(-10,18,22,74,'#ff9f86',10)}${C(0,-2,36,'#e6edf2')}${L('M-34-8H34M-30 8H30M-12-34v66M10-35v68','#a9bcc9',3)}${R(-30,26,60,12,'#7d919f',5)}</g>`+note(350,120,'#ff9f86',1.4)+note(404,84,'#fff',1.2)+note(388,180,'#ffd66b',1.2)+note(176,58,'#fff',1),
+books:()=>R(0,0,480,270,'#ffedb3')+C(400,60,70,'#fff6d6')+R(0,214,480,56,'#f3c9a4')+R(0,214,480,8,'#e2ad83')+E(150,216,104,8,'#2b425722')
+ +[[56,186,188,28,'#7fc4e2'],[70,156,168,30,'#ff9f86'],[50,130,180,26,'#8ccfa8'],[78,104,150,26,'#b7a6e6']].map(([x,y,w,h,c])=>R(x,y,w,h,c,5)+R(x+w-20,y+5,20,h-10,'#fffaf0')+R(x+20,y,8,h,'#ffffff77')).join('')+cup(110,62,'#fff')
+ +E(352,218,96,7,'#2b425722')+P('M352 128q-44-24-94-10v84q50-12 94 12z','#fff')+P('M352 128q44-24 94-10v84q-50-12-94 12z','#f1f4f5')+L('M274 138q32-6 62 6M274 156q32-6 62 6M274 174q32-6 62 6M368 144q30-12 62-6M368 162q30-12 62-6','#b9c8d2',4)+P('M258 202q50-12 94 12 44-24 94-12v10q-50-10-94 12-44-22-94-12z','#ff9f86')+P('M398 112h18v42l-9-8-9 8z','#ff9f86'),
+plant:()=>R(0,0,480,270,'#ffd8c4')+R(290,22,146,136,'#fff',12)+R(300,32,126,116,'#cdeaf6',8)+L('M363 32v116','#fff',6)+C(396,66,16,'#ffe08a')+R(0,212,480,58,'#eebd97')+R(0,212,480,8,'#dda77e')
+ +E(120,214,56,7,'#2b425722')+[-58,-28,0,28,58].map((a,i)=>`<path d="M120 152q-24-54 0-108 24 54 0 108z" fill="${i%2?'#6fb98e':'#8ccfa8'}" transform="rotate(${a} 120 152)"/>`).join('')+P('M76 148h88l-12 66H88z','#ff9f86')+P('M120 148h44l-12 66h-32z','#ef8b71')+R(70,140,100,14,'#ffb8a2',5)
+ +E(250,214,40,6,'#2b425722')+P('M226 172q-10-62 24-62t24 62z','#7cc295')+L('M250 114v56M236 128v42M264 128v42','#5fa97c',3)+C(250,108,9,'#ffd66b')+R(216,170,68,44,'#fff',8)+E(370,214,48,6,'#2b425722')+L('M370 172q-6-30-34-40M370 172q0-44 14-62M370 172q14-24 40-26','#5fa97c',4)+C(334,130,15,'#8ccfa8')+C(386,106,18,'#7cc295')+C(412,146,15,'#8ccfa8')+C(356,148,11,'#a6dfba')+P('M330 170h80l-8 44h-64z','#b7a6e6'),
+game:()=>R(0,0,480,270,'#fbd3de')+R(28,40,424,204,'#8fcfa7',26)+R(40,52,400,180,'#a9debb',20)+[0,1,2,3,4,5,6,7].map(i=>R(62+i*45,176+(i%2)*10,40,40,['#fff','#ffd66b','#ff9f86','#7fc4e2'][i%4],8)).join('')
+ +`<g transform="translate(130 106) rotate(-12)">${R(-34,-28,70,70,'#2b425722',14)}${R(-36,-36,72,72,'#fff',14)}${C(-17,-17,7,'#ff9f86')}${C(17,-17,7,'#ff9f86')}${C(0,0,7,'#ff9f86')}${C(-17,17,7,'#ff9f86')}${C(17,17,7,'#ff9f86')}</g><g transform="translate(226 124) rotate(16)">${R(-24,-20,52,52,'#2b425722',11)}${R(-27,-27,54,54,'#ffd66b',11)}${C(-11,-11,6,'#fff')}${C(11,11,6,'#fff')}</g>`
+ +[[320,150,'#ff9f86'],[384,140,'#7fa9e0']].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${E(0,2,30,6,'#2b425722')}${P('M0-78a15 15 0 0 1 13 22q22 6 22 18 0 8-16 8 4 14 10 30H9q-3-14-9-14t-9 14h-20q6-16 10-30-16 0-16-8 0-12 22-18a15 15 0 0 1 13-22z',c)}</g>`).join('')
+};
+const FIRST={課程:'flower',市集:'market',音樂:'band',戶外:'hike',講座:'phone',親子:'game'};
+const pic=e=>`<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PIC[e.pic]()}</svg>`;
+// 首頁園遊會大圖
+document.getElementById('fair').innerHTML=(()=>{let o=C(1180,96,54,'#ffe08a')+C(1180,96,74,'#ffe08a44')+P('M150 70q26-34 62-10 40-14 52 18h-140q4-14 26-8zM860 40q20-26 48-8 30-10 40 14H834q6-10 26-6z','#fff')
+ +P('M0 220q200-90 430-30t420-30 590 20v160H0z','#bfe6d8')+P('M0 262q260-60 620-22t820-16v116H0z','#aadfbd')+P('M0 298q400-34 1440-4v46H0z','#c5ead3');
+ // 摩天輪
+ o+=L('M1010 160l-44 126M1010 160l44 126','#8fa9bb',8)+`<circle cx="1010" cy="160" r="104" fill="none" stroke="#fff" stroke-width="9"/><circle cx="1010" cy="160" r="82" fill="none" stroke="#ffffffaa" stroke-width="3"/>`;
+ for(let i=0;i<10;i++){const a=i*Math.PI/5,x=1010+104*Math.cos(a),y=160+104*Math.sin(a);o+=L(`M1010 160L${x} ${y}`,'#ffffffcc',3)+P(`M${x-15} ${y}h30v12q0 13-15 13t-15-13z`,FLAGS[i%5])+R(x-17,y-5,34,7,'#fff',3)}
+ o+=C(1010,160,13,'#ff9f86');
+ // 大帳篷
+ o+=E(700,298,190,12,'#2b425722')+R(548,206,304,92,'#fff7ea');for(let i=0;i<8;i++)o+=R(548+i*38,206,38,92,i%2?'#fff7ea':'#ffd1c2');
+ for(let i=0;i<8;i++)o+=P(`M700 88L${532+i*42} 206h42z`,i%2?'#fff':'#ff9f86')+P(`M${532+i*42} 204h42a21 17 0 0 1-42 0z`,i%2?'#ffb8a2':'#fff');
+ o+=P('M662 298v-52q38-46 76 0v52z','#7f6f9e')+P('M662 298v-52q20-22 38-22-6 50-38 74zM738 298v-52q-20-22-38-22 6 50 38 74z','#ffe08a')+L('M700 90V50','#8a5a3c',5)+`<path class="flag" d="M702 50q18-8 34 2t30 2v24q-16 6-30-2t-34 0z" fill="#ffd66b"/>`;
+ o+=bunting(120,556,130,30,14,FLAGS)+bunting(846,930,140,8,3,FLAGS)+L('M120 126V300','#b98a68',6);
+ o+=tree(64,300,1.25)+tree(1330,302,1.35)+tree(1400,312,1.05,'#a6dfba','#8ccfa8')+tree(1120,296,.9)+stall(170,308,150,118,'#7fc4e2','#fff')+stall(352,314,150,118,'#ffd66b','#fff',['#ff9f86','#fff','#ff9f86','#b7a6e6'])+stall(1160,312,150,118,'#b7a6e6','#fff');
+ [[140,326,'#ff9f86'],[336,330,'#b7a6e6','#3d3a44'],[520,326,'#7fc4e2','#8a5a3c'],[556,330,'#ffd66b'],[610,322,'#8ccfa8','#3d3a44'],[790,326,'#ff9f86','#3d3a44'],[826,330,'#fff','#8a5a3c'],[900,322,'#ffd66b','#3d3a44'],[1070,328,'#8ccfa8'],[1108,332,'#ff9f86','#8a5a3c'],[1340,330,'#7fc4e2']].forEach(a=>o+=who(a[0],a[1],1,a[2],a[3]));return o})();
+
+/* ═════════ 3. 日期與資料存取 ═════════ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tt=v=>esc(v).replace(/([：，])/g,'$1<wbr>');
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},WK='日一二三四五六',today=()=>iso(new Date());
+const day=s=>{const d=D(s);return`${d.getMonth()+1} 月 ${d.getDate()} 日（${WK[d.getDay()]}）`};
+const full=s=>D(s).getFullYear()+' 年 '+day(s);
+const money=n=>n?'NT$ '+n.toLocaleString('en-US'):'免費';
+const KEY='haori-demo-v1';
+let S={regs:[],me:null,own:[],shut:{},chk:{},draft:null};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const base=(()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d})();
+for(const e of EVENTS){const d=new Date(base);d.setDate(d.getDate()+e.w*7+e.d-1);e.date=iso(d)}
+const all=()=>[...EVENTS,...S.own].sort((a,b)=>(a.date+a.s).localeCompare(b.date+b.s));
+const get=id=>all().find(e=>e.id===id);
+const key=e=>e.id+'@'+e.date;
+const mine=e=>S.regs.filter(r=>r.id===e.id&&r.date===e.date);
+const used=e=>e.seed+mine(e).reduce((n,r)=>n+r.qty,0);
+const left=e=>Math.max(0,e.cap-used(e));
+const low=e=>Math.min(...e.t.map(t=>t[1]));
+const past=e=>e.date<today();
+function state(e){if(past(e))return['已結束','full'];if(S.shut[key(e)])return['停止報名','full'];const n=left(e);return!n?['已額滿','full']:n<=5?[`剩 ${n} 位`,'hot']:['','']}
+const canJoin=e=>!state(e)[1].includes('full');
+let tm;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2600)};
+const bare=n=>{const d=n.replace(/\D/g,'');return/^09\d{8}$/.test(d)?`${d.slice(0,4)}-${d.slice(4,7)}-${d.slice(7)}`:n.trim()};
+
+/* ═════════ 4. 首頁：搜尋與篩選 ═════════ */
+const F={q:'',cat:'',city:'',fee:'',sort:'date',date:''};
+function filters(){
+  const ev=all().filter(e=>!past(e)),ds=[...new Set(ev.map(e=>e.date))];if(F.date&&!ds.includes(F.date))F.date='';
+  $('#strip').innerHTML=ds.map(s=>{const d=D(s),w=d.getDay();return`<button data-d="${s}" class="${w%6?'':'we'}" aria-pressed="${F.date===s}" aria-label="${day(s)}"><small>${d.getMonth()+1} 月</small><b>${d.getDate()}</b><i>週${WK[w]}</i></button>`}).join('');
+  $('#chips').innerHTML=['',...Object.keys(CAT)].map(c=>`<button data-c="${c}" style="--c:${CAT[c]||'#edf2f4'}" aria-pressed="${F.cat===c}">${c||'全部'}</button>`).join('');
+  const cs=[...new Set(ev.map(e=>e.city))];$('#city').innerHTML='<option value="">全部縣市</option>'+cs.map(c=>`<option ${F.city===c?'selected':''}>${esc(c)}</option>`).join('');
+}
+function cards(){
+  const q=F.q.trim().toLowerCase();
+  let l=all().filter(e=>!past(e)&&(!F.cat||e.cat===F.cat)&&(!F.city||e.city===F.city)&&(!F.date||e.date===F.date)&&(!F.fee||(F.fee==='free')===(low(e)===0))&&(!q||[e.title,e.place,e.city,e.host,e.cat].join(' ').toLowerCase().includes(q)));
+  if(F.sort==='hot')l.sort((a,b)=>used(b)-used(a));if(F.sort==='low')l.sort((a,b)=>low(a)-low(b));
+  $('#found').textContent=`找到 ${l.length} 個活動`;$('#clear').hidden=!(F.q||F.cat||F.city||F.date||F.fee);
+  $('#grid').innerHTML=l.map(e=>{const[s,k]=state(e);return`<a class="tk" href="#e-${e.id}" style="--c:${CAT[e.cat]}"><span class="pic">${pic(e)}${s?`<span class="st ${k}">${s}</span>`:''}</span><div class="tx"><div class="d">${day(e.date)} ${e.s}</div><h3>${tt(e.title)}</h3><div class="p">${esc(e.city)} ${esc(e.place)}</div></div><div class="ft"><b>${money(low(e))}${e.t.length>1&&low(e)?' 起':''}</b><span>${used(e)} 人已報名</span></div></a>`}).join('')
+   ||'<div class="none"><h3>沒有符合的活動</h3><p>換個日期或類別試試看，也可以清除條件重新找。</p></div>';
+}
+$('#find').onsubmit=e=>{e.preventDefault();F.q=$('#q').value;cards();$('.list').scrollIntoView()};
+$('#q').oninput=e=>{F.q=e.target.value;cards()};
+$('#strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.date=F.date===b.dataset.d?'':b.dataset.d;$$('#strip button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===F.date));cards()};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.cat=b.dataset.c;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===F.cat));cards()};
+for(const k of['city','fee','sort'])$('#'+k).onchange=e=>{F[k]=e.target.value;cards()};
+$('#clear').onclick=()=>{Object.assign(F,{q:'',cat:'',city:'',fee:'',date:''});$('#q').value='';$('#fee').value='';filters();cards()};
+
+/* ═════════ 5. 活動內頁 ═════════ */
+const V=$('#view');
+const facts=e=>`<dl class="facts"><div><dt>日期</dt><dd>${full(e.date)}</dd></div><div><dt>時間</dt><dd>${e.s}–${e.e}</dd></div><div><dt>地點</dt><dd>${esc(e.city)} ${esc(e.place)}</dd></div><div><dt>主辦</dt><dd>${esc(e.host)}</dd></div></dl>`;
+let pick=S.pick||{};const keepPick=()=>{S.pick=pick;save()};
+function vEvent(id){const e=get(id);if(!e)return miss('找不到這個活動');
+  const[s]=state(e),ok=canJoin(e),r=mine(e)[0];if(pick.id!==id)pick={id,t:0,n:1};
+  V.innerHTML=`<div class="ehead" style="--c:${CAT[e.cat]}"><div class="in"><a class="back" href="#home">回到所有活動</a><div class="cover">${pic(e)}</div><div><span class="tag">${e.cat}</span><h1 tabindex="-1">${tt(e.title)}</h1>${facts(e)}</div></div></div>
+  <div class="in ebody"><div><h2>活動介紹</h2><div class="t">${e.desc.map(x=>`<p>${esc(x)}</p>`).join('')}</div>${e.flow.length?`<h2>當天流程</h2><ul class="flow">${e.flow.map(f=>`<li><b>${f[0]}</b><span>${esc(f[1])}</span></li>`).join('')}</ul>`:''}${e.tip.length?`<h2>參加前請先看</h2><ul class="dots">${e.tip.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
+  <aside class="buy"><h2>${r?'你已經報名了':ok?'選擇票種':s}</h2>${r?`<p>票券代碼是 ${r.code}，活動當天出示票券就能報到。</p><div class="acts"><a class="btn wide" href="#tickets">看我的票券</a></div>`:ok?`<div class="opt">${e.t.map((t,i)=>`<label><input type="radio" name="t" id="t${i}" value="${i}" ${i===pick.t?'checked':''}><span>${esc(t[0])}</span><b>${money(t[1])}</b></label>`).join('')}</div>
+   <div class="qty"><span>張數</span><div><button type="button" data-q="-1" aria-label="減少一張">−</button><output id="n"></output><button type="button" data-q="1" aria-label="增加一張">＋</button></div></div><div class="sum"><span>合計</span><b id="tot"></b></div><a class="btn wide" href="#join-${e.id}">我要報名</a>`:`<p>${s==='已額滿'?'這場活動的名額已經滿了，看看其他活動吧。':'這場活動目前不開放報名。'}</p><div class="acts"><a class="btn wide" href="#home">找其他活動</a></div>`}
+   <div style="margin-top:20px"><div class="meter"><i style="width:${Math.min(100,used(e)/e.cap*100)}%"></i></div><p class="tiny">${used(e)} 人已報名，共 ${e.cap} 個名額</p></div></aside></div>`;
+  if(!r&&ok){const max=Math.min(4,left(e)),up=()=>{keepPick();$('#n').textContent=pick.n;$('#tot').textContent=money(e.t[pick.t][1]*pick.n);$('[data-q="-1"]').disabled=pick.n<2;$('[data-q="1"]').disabled=pick.n>=max};
+   pick.n=Math.min(pick.n,max);up();$('.opt').onchange=x=>{pick.t=+x.target.value;up()};$$('[data-q]').forEach(b=>b.onclick=()=>{pick.n=Math.max(1,Math.min(max,pick.n+ +b.dataset.q));up()})}
+}
+
+/* ═════════ 6. 報名：所有活動共用同一份表格 ═════════ */
+const AGE=['18 歲以下','19–25 歲','26–35 歲','36–45 歲','46–60 歲','61 歲以上'],MEAL=['葷食','素食','不需要餐點'];
+const FORM=[
+ {g:'個人資料',f:[
+  {k:'name',l:'姓名',ph:'請填真實姓名',ac:'name',chk:v=>v.length>=2||'請填寫姓名'},
+  {k:'phone',l:'手機',ph:'0912-345-678',ty:'tel',ac:'tel',chk:v=>/^09\d{8}$/.test(v.replace(/\D/g,''))||'請填 09 開頭的 10 碼手機號碼'},
+  {k:'mail',l:'Email',ph:'name@example.com',ty:'email',ac:'email',w:1,chk:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||'Email 格式不正確，例如 name@example.com'},
+  {k:'age',l:'年齡層',op:AGE,chk:v=>!!v||'請選擇年齡層'},
+  {k:'meal',l:'飲食習慣',op:MEAL,chk:v=>!!v||'請選擇飲食習慣'}]},
+ {g:'緊急聯絡人',f:[
+  {k:'ename',l:'聯絡人姓名',ph:'家人或朋友的姓名',chk:v=>v.length>=2||'請填寫緊急聯絡人姓名'},
+  {k:'ephone',l:'聯絡人電話',ph:'0912-345-678',ty:'tel',chk:v=>{const n=v.replace(/\D/g,'').length;return n>=9&&n<=10||'請填寫 9 到 10 碼的電話號碼'}},
+  {k:'note',l:'想告訴主辦的事',opt:1,ph:'例如：行動不便、會帶小孩',area:1,w:1}]}];
+const FIELDS=FORM.flatMap(g=>g.f);
+const steps=n=>`<ol class="steps">${['填寫資料','確認內容','拿到票券'].map((s,i)=>`<li class="${i<n?'ok':i===n?'on':''}" ${i===n?'aria-current="step"':''}>${s}</li>`).join('')}</ol>`;
+const side=e=>`<aside class="side" style="--c:${CAT[e.cat]}">${pic(e)}<div><h3>${tt(e.title)}</h3><p>${day(e.date)} ${e.s}–${e.e}</p><p>${esc(e.city)} ${esc(e.place)}</p><p>${esc(e.t[pick.t][0])} × ${pick.n}</p><div class="sum"><span>合計</span><b>${money(e.t[pick.t][1]*pick.n)}</b></div></div></aside>`;
+const input=(f,v)=>{const a=`id="f-${f.k}" name="${f.k}"`;return`<label class="f ${f.w?'w':''}"><span>${f.l}${f.opt?' <small>選填</small>':''}</span>${f.op?`<select ${a}><option value="">請選擇</option>${f.op.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`:f.area?`<textarea ${a} maxlength="200" placeholder="${f.ph}">${esc(v)}</textarea>`:`<input ${a} type="${f.ty||'text'}" ${f.min?`min="${f.min}"`:''} ${f.max?`max="${f.max}"`:''} maxlength="80" autocomplete="${f.ac||'off'}" placeholder="${f.ph||''}" value="${esc(v)}">`}</label>`};
+function check(fs){let first;for(const f of fs){const el=$('#f-'+f.k),box=el.closest('.f'),r=f.chk?f.chk(el.value.trim()):true;box.querySelector('em')?.remove();box.classList.toggle('bad',r!==true);if(r!==true){el.setAttribute('aria-invalid','true');box.insertAdjacentHTML('beforeend',`<em id="x-${f.k}">${r}</em>`);el.setAttribute('aria-describedby','x-'+f.k);first||=el}else el.removeAttribute('aria-invalid')}first?.focus();return!first}
+// 改對之後，紅字馬上消失
+const heal=(form,fs)=>form.addEventListener('input',x=>{const k=fs.find(a=>'f-'+a.k===x.target.id),box=x.target.closest('.bad');if(k&&box&&k.chk?.(x.target.value.trim())===true){box.classList.remove('bad');box.querySelector('em')?.remove();x.target.removeAttribute('aria-invalid')}});
+function vJoin(id){const e=get(id);if(!e)return miss('找不到這個活動');if(mine(e)[0]||!canJoin(e)){location.hash='e-'+id;return}
+  if(pick.id!==id)pick={id,t:0,n:1};pick.n=Math.min(pick.n,left(e));const d={...(S.me||{}),...(S.draft||{})};
+  V.innerHTML=`<div class="in page"><a class="back" href="#e-${e.id}">回到活動介紹</a><h1 tabindex="-1">填寫報名資料</h1>${steps(0)}<div class="two"><form id="jf" novalidate>${S.me&&!S.draft?'<p style="margin-bottom:18px">已經帶入你上次填的資料，確認沒有變動就可以繼續。</p>':''}${FORM.map(g=>`<fieldset><legend>${g.g}</legend>${g.f.map(f=>input(f,d[f.k]||'')).join('')}</fieldset>`).join('')}
+  <label class="ck"><input type="checkbox" id="keep" ${d.keep===false?'':'checked'}><span>記住這份資料，下次報名自動帶入</span></label><label class="ck" id="okb"><input type="checkbox" id="ok" ${d.ok?'checked':''}><span>我同意主辦單位使用以上資料處理這場活動的報名、通知與緊急聯絡</span></label><div class="acts"><button class="btn">下一步，確認內容</button></div></form>${side(e)}</div></div>`;
+  const f=$('#jf'),read=()=>{const o={};for(const x of FIELDS)o[x.k]=$('#f-'+x.k).value.trim();o.keep=$('#keep').checked;o.ok=$('#ok').checked;return o};
+  f.oninput=()=>{S.draft=read();save()};
+  heal(f,FIELDS);
+  f.onsubmit=x=>{x.preventDefault();const good=check(FIELDS);$('#okb em')?.remove();const ok=$('#ok').checked;if(!ok){$('#okb span').insertAdjacentHTML('beforeend','<em>要勾選同意才能報名</em>');if(good)$('#ok').focus()}if(good&&ok){S.draft=read();save();vCheck(e)}};
+}
+function vCheck(e){const d=S.draft,price=e.t[pick.t][1]*pick.n;
+  V.innerHTML=`<div class="in page"><div style="height:44px"></div><h1 tabindex="-1">確認報名內容</h1>${steps(1)}<div class="two"><div><h2>你填的資料</h2><dl class="rows">${FIELDS.filter(f=>d[f.k]).map(f=>`<div><dt>${f.l}</dt><dd>${esc(/phone/.test(f.k)?bare(d[f.k]):d[f.k])}</dd></div>`).join('')}<div><dt>付款方式</dt><dd>${price?'活動當天現場付款':'免費活動，不需付款'}</dd></div></dl><div class="acts"><button class="btn" id="send">確認報名</button><button class="btn sub" id="edit">回去修改</button></div></div>${side(e)}</div></div>`;
+  up();$('#edit').onclick=()=>{vJoin(e.id);up()};
+  $('#send').onclick=()=>{if(!canJoin(e)||left(e)<pick.n){toast('名額不夠了，請重新選擇張數');location.hash='e-'+e.id;return}
+    let code;do{code='HR-'+Array.from({length:6},()=>'23456789ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*31|0]).join('')}while(S.regs.some(r=>r.code===code));
+    const o={};for(const f of FIELDS)o[f.k]=/phone/.test(f.k)?bare(d[f.k]):d[f.k];
+    S.regs.unshift({...o,code,id:e.id,date:e.date,s:e.s,e:e.e,title:e.title,city:e.city,place:e.place,host:e.host,cat:e.cat,type:e.t[pick.t][0],qty:pick.n,price,at:Date.now()});
+    S.me=d.keep?o:null;if(S.me)delete S.me.note;S.draft=null;pick={};S.pick=null;save();fresh=code;location.hash='tickets'};
+}
+
+/* ═════════ 7. 我的票券 ═════════ */
+let fresh='';
+const qr=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<div class="qr"><svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="報到用 QR Code"><path d="${d}" fill="#2b4257"/></svg></div>`}catch(e){return''}};
+function vTickets(){const l=S.regs,t=today();const f=l.find(r=>r.code===fresh);
+  V.innerHTML=`<div class="in page"><div style="height:28px"></div><h1 tabindex="-1">我的票券</h1>${f?`${steps(3)}<div class="yay"><h2>報名完成，到時候見！</h2><p>活動當天請打開這一頁，把 QR Code 給工作人員掃描。${f.price?`報到時現場付款 ${money(f.price)}。`:''}</p></div>`:''}
+  ${l.length?`<div class="mine">${l.map(r=>{const off=r.date<t;return`<article class="pass ${off?'off':''}" style="--c:${CAT[r.cat]}"><div><span class="tag">${off?'已結束':S.chk[r.code]?'已報到':'報名成功'}</span><h2 style="margin-top:10px">${tt(r.title)}</h2><dl class="facts"><div><dt>日期</dt><dd>${full(r.date)}</dd></div><div><dt>時間</dt><dd>${r.s}–${r.e}</dd></div><div><dt>地點</dt><dd>${esc(r.city)} ${esc(r.place)}</dd></div><div><dt>報名人</dt><dd>${esc(r.name)}</dd></div><div><dt>票種</dt><dd>${esc(r.type)} × ${r.qty}，${money(r.price)}</dd></div></dl>${off?'':`<div class="acts">${get(r.id)?`<a class="btn sub sm" href="#e-${r.id}">活動介紹</a>`:''}${S.chk[r.code]?'':`<button class="btn sub sm" data-x="${r.code}">取消報名</button>`}</div>`}</div><div class="r">${qr(r.code)}<span class="code">${r.code}</span></div></article>`}).join('')}</div>`
+  :'<div class="none" style="margin-top:20px"><h2>還沒有票券</h2><p>報名活動之後，票券和 QR Code 會出現在這裡。</p><a class="btn" href="#home">去找活動</a></div>'}</div>`;
+  fresh='';
+  $$('[data-x]').forEach(b=>b.onclick=()=>{const r=S.regs.find(a=>a.code===b.dataset.x);ask('要取消這個報名嗎？',`「${r.title}」的 ${r.qty} 個名額會釋出，票券也會失效。`,'取消報名','先不要',()=>{S.regs=S.regs.filter(a=>a!==r);save();nav();vTickets();toast('已經取消報名')})});
+}
+function ask(t,m,yes,no,fn){const d=$('#dlg');d.innerHTML=`<h2 id="dlgt">${esc(t)}</h2><p>${esc(m)}</p><div class="acts"><button class="btn" id="dy">${yes}</button><button class="btn sub" id="dn">${no}</button></div>`;d.showModal();$('#dn').onclick=()=>d.close();$('#dy').onclick=()=>{d.close();fn()}}
+
+/* ═════════ 8. 主辦後台 ═════════ */
+const SUR='陳林黃張李王吳劉蔡楊許鄭謝郭洪邱曾廖賴徐周葉蘇莊呂江何蕭羅高';
+// 範例名單：姓名、電話、Email 都遮起來
+function rows(e){const h=[...e.id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),o=mine(e).map(r=>({k:r.code,code:r.code,name:r.name,phone:r.phone,mail:r.mail,type:r.type,qty:r.qty,meal:r.meal,me:1}));
+  for(let i=0;i<e.seed;i++){const n=(h+i*7919)%100000;o.push({k:key(e)+'#'+i,code:'HR-'+(n*37+100000).toString(36).toUpperCase().padStart(6,'2').slice(-6),name:SUR[(h+i*11)%30]+' OO',phone:`09${p2(n%90+10)}-XXX-${String(n%1000).padStart(3,'0')}`,mail:'abcdehjklmstwy'[(h+i*5)%14]+'***@example.com',type:e.t[i%5===4&&e.t[1]?1:0][0],qty:1,meal:MEAL[i%6===2?1:0]})}return o}
+const inN=e=>rows(e).reduce((n,r)=>n+(S.chk[r.k]?r.qty:0),0);
+function vAdmin(){const l=all().filter(e=>!past(e)||S.own.includes(e));
+  V.innerHTML=`<div class="in page"><div style="height:28px"></div><div class="hd"><h1 tabindex="-1">主辦後台</h1><a class="btn" href="#admin-new">新增活動</a></div><p style="margin-top:6px">範例開放直接操作。正式網站會先請主辦人員登入，而且只看得到自己的活動。</p>
+  <div class="kpi"><div><b>${l.length}</b><span>進行中的活動</span></div><div><b>${l.reduce((n,e)=>n+used(e),0)}</b><span>報名人數</span></div><div><b>${l.filter(e=>!left(e)).length}</b><span>已額滿的活動</span></div></div>
+  <ul class="evs">${l.map(e=>{const s=state(e)[0];return`<li><div class="th">${pic(e)}</div><div><h2>${tt(e.title)}</h2><p class="tiny">${day(e.date)} ${e.s}，${esc(e.city)}${s?`，<b>${s}</b>`:''}</p></div><div><div class="meter"><i style="width:${Math.min(100,used(e)/e.cap*100)}%"></i></div><p class="tiny">${used(e)} / ${e.cap} 人</p></div><a class="btn sub sm" href="#admin-${e.id}">看名單</a></li>`}).join('')}</ul></div>`}
+function vList(id){const e=get(id);if(!e)return miss('找不到這個活動');const own=S.own.includes(e),framed=window!==window.top;let q='';
+  V.innerHTML=`<div class="in page"><a class="back" href="#admin">回到主辦後台</a><h1 tabindex="-1">${tt(e.title)}</h1><p>${full(e.date)} ${e.s}–${e.e}，${esc(e.city)} ${esc(e.place)}</p><div class="kpi" id="k"></div>
+  <div class="tools"><input id="lq" type="search" placeholder="搜尋姓名、電話或票券代碼" aria-label="搜尋名單">${framed?'':'<button class="btn sm" id="csv">下載名單</button>'}<button class="btn sub sm" id="cp">複製名單</button><button class="btn sub sm" id="sh"></button>${own?'<button class="btn sub sm" id="del">刪除活動</button>':''}</div><div id="tb"></div></div>`;
+  const draw=()=>{const a=rows(e),n=used(e),c=inN(e);$('#k').innerHTML=`<div><b>${n}</b><span>已報名</span></div><div><b>${left(e)}</b><span>剩餘名額</span></div><div><b>${c}</b><span>已報到</span></div>`;$('#sh').textContent=S.shut[key(e)]?'重新開放報名':'停止報名';
+   const v=a.filter(r=>!q||[r.name,r.phone,r.code,r.mail].join(' ').toLowerCase().includes(q));
+   $('#tb').innerHTML=v.length?`<table><thead><tr><th>姓名</th><th>電話</th><th>Email</th><th>票種</th><th>飲食</th><th>票券代碼</th><th>報到</th></tr></thead><tbody>${v.map(r=>`<tr class="${r.me?'me':''}"><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.mail)}</td><td>${esc(r.type)} × ${r.qty}</td><td>${esc(r.meal)}</td><td>${r.code}</td><td><button class="arr" data-k="${r.k}" aria-pressed="${!!S.chk[r.k]}">${S.chk[r.k]?'已報到':'報到'}</button></td></tr>`).join('')}</tbody></table>`:`<div class="none"><h3>${a.length?'找不到這個人':'還沒有人報名'}</h3><p>${a.length?'換姓名、電話末三碼或票券代碼再找一次。':'有人報名之後，名單會出現在這裡。'}</p></div>`};draw();
+  $('#lq').oninput=x=>{q=x.target.value.trim().toLowerCase();draw()};
+  $('#tb').onclick=x=>{const b=x.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(S.chk[k])delete S.chk[k];else S.chk[k]=1;save();draw();$(`[data-k="${k}"]`)?.focus()};
+  $('#sh').onclick=()=>{const k=key(e);if(S.shut[k])delete S.shut[k];else S.shut[k]=1;save();draw();toast(S.shut[k]?'已經停止報名':'已經重新開放報名')};
+  const data=()=>[['姓名','電話','Email','票種','張數','飲食','票券代碼','報到'],...rows(e).map(r=>[r.name,r.phone,r.mail,r.type,r.qty,r.meal,r.code,S.chk[r.k]?'已報到':''])].map(r=>r.map(c=>{c=String(c).replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(c)?"'"+c:c}));
+  if($('#csv'))$('#csv').onclick=()=>{const t='\ufeff'+data().map(r=>r.map(c=>`"${c.replace(/"/g,'""')}"`).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=`報名名單_${e.date}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('名單已下載，可以用 Excel 打開')};
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(data().map(r=>r.join('\t')).join('\n'));toast('已複製，貼到 Excel 就能用')}catch(x){toast('瀏覽器不允許複製，請改用下載')}};
+  if(own)$('#del').onclick=()=>ask('要刪除這個活動嗎？','活動和報名名單都會刪除，無法復原。','刪除活動','先不要',()=>{S.own=S.own.filter(a=>a.id!==id);S.regs=S.regs.filter(r=>r.id!==id);save();location.hash='admin';toast('活動已刪除')});
+}
+const NEW=[
+ {k:'title',l:'活動名稱',w:1,ph:'例如：週末烘焙體驗',chk:v=>v.length>=2||'請填寫活動名稱'},
+ {k:'cat',l:'類別',op:Object.keys(CAT),chk:v=>!!v||'請選擇類別'},{k:'host',l:'主辦單位',ph:'公司、社團或個人名稱',chk:v=>!!v||'請填寫主辦單位'},
+ {k:'date',l:'日期',ty:'date',min:today(),chk:v=>v>=today()||'請選擇今天以後的日期'},{k:'cap',l:'名額',ty:'number',min:1,max:999,ph:'30',chk:v=>/^\d+$/.test(v)&&+v>0&&+v<1000||'請填 1 到 999 的數字'},
+ {k:'s',l:'開始時間',ty:'time',chk:v=>!!v||'請選擇開始時間'},{k:'e',l:'結束時間',ty:'time',chk:v=>!!v&&v>$('#f-s').value||'結束時間要比開始時間晚'},
+ {k:'city',l:'縣市',op:['基隆市','臺北市','新北市','桃園市','新竹市','新竹縣','苗栗縣','臺中市','彰化縣','南投縣','雲林縣','嘉義市','嘉義縣','臺南市','高雄市','屏東縣','宜蘭縣','花蓮縣','臺東縣','澎湖縣','金門縣','連江縣'],chk:v=>!!v||'請選擇縣市'},{k:'place',l:'地點',ph:'行政區與場地名稱',chk:v=>!!v||'請填寫地點'},
+ {k:'price',l:'費用',ty:'number',min:0,max:99999,ph:'免費請填 0',chk:v=>/^\d+$/.test(v)&&+v<100000||'請填數字，免費請填 0'},
+ {k:'desc',l:'活動介紹',area:1,w:1,ph:'這個活動在做什麼？適合誰來？',chk:v=>v.length>=5||'請至少寫一句活動介紹'}];
+function vNew(){V.innerHTML=`<div class="in page"><a class="back" href="#admin">回到主辦後台</a><h1 tabindex="-1">新增活動</h1><p style="margin-bottom:24px">存檔後會馬上出現在「找活動」。封面會依類別自動搭配插圖，報名表使用同一份格式。</p><form id="nf" novalidate style="max-width:760px"><fieldset>${NEW.map(f=>input(f,'')).join('')}</fieldset><button class="btn">建立活動</button></form></div>`;
+  heal($('#nf'),NEW);
+  $('#nf').onsubmit=x=>{x.preventDefault();if(!check(NEW))return;const o={};for(const f of NEW)o[f.k]=$('#f-'+f.k).value.trim();
+   S.own.push({id:'my'+Date.now().toString(36),pic:FIRST[o.cat],cat:o.cat,title:o.title,date:o.date,s:o.s,e:o.e,city:o.city,place:o.place,host:o.host,cap:+o.cap,seed:0,t:[[+o.price?'一般票':'免費參加',+o.price]],desc:o.desc.split(/\n+/).filter(Boolean),flow:[],tip:[]});save();location.hash='e-'+S.own.at(-1).id;toast('活動建立好了')}}
+
+/* ═════════ 9. 換頁 ═════════ */
+function miss(m){V.innerHTML=`<div class="in page"><div style="height:32px"></div><div class="none"><h2>${m}</h2><p>活動可能已經結束或被刪除。</p><a class="btn" href="#home">回到所有活動</a></div></div>`}
+function nav(){const n=S.regs.filter(r=>r.date>=today()).length,c=$('#cnt');c.hidden=!n;c.textContent=n}
+function up(){scrollTo({top:0,behavior:'instant'});($('#v-home').hidden?V:$('#v-home')).querySelector('h1')?.focus({preventScroll:true})}
+let began=false;
+function go(){const h=location.hash.slice(1)||'home',home=!/^(e|join|admin)-|^(tickets|admin)$/.test(h);
+  $('#v-home').hidden=!home;V.hidden=home;if($('#dlg').open)$('#dlg').close();
+  if(home){V.innerHTML='';filters();cards()}
+  else if(h==='tickets')vTickets();else if(h==='admin')vAdmin();else if(h==='admin-new')vNew();
+  else if(h.startsWith('admin-'))vList(h.slice(6));else if(h.startsWith('join-'))vJoin(h.slice(5));else vEvent(h.slice(2));
+  const cur=h==='tickets'?'tickets':h.startsWith('admin')?'admin':'home';$$('[data-n]').forEach(a=>a.dataset.n===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  nav();if(began)up();began=true}
+addEventListener('hashchange',go);go();
+}
+</script>
+</body>
+</html>
