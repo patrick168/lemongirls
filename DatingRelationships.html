@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兩張椅子交友中心</title>
+<meta name="claude:search" content="交友中心網站範例（matchmaking and singles events demo），類似婚友社或聯誼網站。會員填寫想認識的條件和每週可以見面的時段，由顧問配對後提出時間；也可以報名聯誼活動、預約顧問諮詢、選擇方案，另有執行長與團隊介紹、會員中心和顧問後台。網站不公開會員資料。插畫風格，以淡粉、墨綠與番茄紅為主色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── 顏色：想換色改這一段 ── */
+:root{color-scheme:light;--ink:#2c2230;--soft:#6b5c6e;--line:#eaddde;--white:#fff;
+ --blush:#ffdfdc;--pale:#fff3f0;--green:#1f5c55;--mint:#d7ebe4;--sun:#ffe3a3;--go:#cf3a26;--go2:#a92a1a;
+ --head:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,4vw,42px)}h2{font-size:clamp(25px,3vw,32px)}h3{font-size:20px}
+p,dl,dd{margin:0}ul,ol{margin:0;padding:0;list-style:none}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 26px;border-radius:10px;border:2px solid var(--go);background:var(--go);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--go2);border-color:var(--go2)}
+.btn.sub{background:#fff;color:var(--ink);border-color:var(--ink)}.btn.sub:hover{background:var(--sun)}
+.btn.sm{min-height:44px;padding:4px 16px;font-size:15px}
+.btn[disabled]{background:#ece6e8;border-color:#ece6e8;color:var(--soft);cursor:not-allowed}
+.tiny{font-size:14px;color:var(--soft)}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.link{font-weight:700;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}.link:hover{color:var(--go)}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.demo{background:var(--green);color:#fff;font-size:14px}.demo .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:6px 0}
+.top .in{display:flex;align-items:center;gap:6px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;font:700 25px/1 var(--head);text-decoration:none;margin-right:auto;white-space:nowrap}.logo svg{width:46px;height:36px}
+nav{display:flex;gap:2px}nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;font-weight:500;text-decoration:none;white-space:nowrap}
+nav a:hover{background:var(--pale)}nav a[aria-current]{background:var(--blush);font-weight:700}
+#who{margin-left:8px}
+@media(max-width:940px){.top .in{flex-wrap:wrap;padding-top:8px;gap:0}nav{order:3;width:calc(100% + 40px);margin:4px -20px 0;padding:0 8px 6px;overflow-x:auto;justify-content:space-between;gap:0}nav a{flex:none;padding:0 7px;font-size:15px}#who{min-height:44px}.logo{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="in"><span>本網頁僅為自製範例網頁，非正式交友中心</span><a href="#admin">看顧問後台示範</a></div></div>
+<header class="top"><div class="in">
+ <a class="logo" href="#home"><svg viewBox="0 0 46 36" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v28M5 20h12v12" stroke="#cf3a26"/><path d="M41 4v28M41 20H29v12" stroke="#1f5c55"/></svg>兩張椅子</a>
+ <nav aria-label="主選單"><a href="#events" data-n="events">聯誼活動</a><a href="#date" data-n="date">一對一排約</a><a href="#consult" data-n="consult">顧問諮詢</a><a href="#plans" data-n="plans">方案費用</a><a href="#team" data-n="team">團隊介紹</a><a href="#me" data-n="me">會員中心</a></nav>
+ <a class="btn sm" id="who" href="#join">免費註冊</a>
+</div></header>
+<style>
+main{min-height:66vh}
+.hero{background:var(--blush);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,52px) 0 0}
+.hero h1{font-size:clamp(34px,4.7vw,54px);line-height:1.25}
+.hero p{margin:14px 0 22px;font-size:17px}
+.hero .art{align-self:end}.hero .art svg{display:block;width:100%;height:auto}
+.finder{background:#fff;border-radius:16px;padding:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(24px,4vw,52px)}
+.finder .btn{grid-column:1/-1}
+label.f>span,.lab{display:block;font-weight:700;margin-bottom:6px}
+label.f small{font-weight:400;color:var(--soft)}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:48px;padding:8px 13px;border:1.5px solid #a4949f;border-radius:10px;background:#fff;font-size:16px}
+select{appearance:none;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232c2230' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.finder{margin-bottom:0}}
+@media(max-width:480px){.finder{padding:16px;gap:10px}.finder label:first-child{grid-column:1/-1}.finder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.band{padding:clamp(40px,5.5vw,76px) 0}.band.g{background:var(--green);color:#fff}.band.p{background:var(--pale)}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-bottom:22px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.how li{padding:20px 22px 0 0;border-top:3px solid #ffffff66;position:relative}.how li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--sun)}
+.how h3{margin-bottom:4px}.how p{color:#e2efeb}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.how li{border-top:0;border-left:3px solid #ffffff66;padding:0 0 22px 22px}.how li::before{top:6px;left:-9px}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.ev{display:flex;flex-direction:column;text-decoration:none;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--line);transition:box-shadow .2s}
+.ev:hover{box-shadow:0 0 0 3px var(--go)}.ev svg,.pic svg{display:block;width:100%;height:auto}
+.ev>div{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}.ev h3{margin:2px 0 4px}.ev .d{font-weight:700;color:var(--go2)}
+.seat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:14px;margin-top:auto;padding-top:14px}
+.bar{height:8px;border-radius:4px;background:#efe6e7;overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}.bar.b i{background:var(--green)}
+.fee{display:flex;justify-content:space-between;margin-top:12px;font-weight:700}
+/* 每週時段表 */
+.wk{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 8px}
+.wk button{border:0;border-radius:8px;min-height:44px;padding:0;background:#f1ebec;font-weight:700;font-size:15px}
+.wk .hd1{background:none;font-size:14px;line-height:1.25}.wk .hd1:hover{background:var(--sun)}
+.wk .we{color:var(--go2)}
+.wk .c:hover{background:var(--sun)}.wk .c[aria-pressed=true]{background:var(--green) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.4 3.4L13 5'/%3E%3C/svg%3E")}
+.wk i{display:grid;place-items:center;min-height:40px;border-radius:8px;background:#f1ebec;font-style:normal;font-size:13px;font-weight:700}
+.wk i.a{background:var(--sun)}.wk i.b{background:var(--blush)}.wk i.ab{background:var(--green);color:#fff}.wk i.h{background:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--k);margin-right:6px;vertical-align:-2px}
+.off button{min-height:44px;padding:0 12px;border:1.5px solid #a4949f;border-radius:10px;background:#fff;font-size:15px}.off button:hover{background:var(--pale)}.off button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;text-decoration:line-through}
+.blk{border-top:1px solid var(--line);padding:26px 0}.blk:first-child{border:0;padding-top:0}.blk h2{font-size:24px;margin-bottom:4px}.blk>p{color:var(--soft)}
+.fs{display:grid;gap:18px;margin-top:16px}.rng{display:flex;align-items:center;gap:10px;max-width:340px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.types a{display:block;background:#fff;border-radius:16px;padding:20px;text-decoration:none;box-shadow:0 0 0 1.5px var(--line)}.types a:hover{box-shadow:0 0 0 3px var(--go)}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px}.mini i{height:15px;border-radius:4px;background:#f1ebec}.mini i.on{background:var(--green)}
+@media(max-width:860px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.types{gap:10px}.types a{padding:14px}.wk{grid-template-columns:44px repeat(7,minmax(0,1fr));gap:4px}.wk .hd1{font-size:13px}}
+.slots button[data-pk]{text-align:left;padding:8px 14px;line-height:1.5}
+.ros{overflow-x:auto}.ros td,.ros th{white-space:nowrap}@media(max-width:700px){.ros thead{display:table-header-group}.ros tr{display:table-row}.ros td{display:table-cell;padding:10px 12px;border-bottom:1px solid var(--line)}.ros td::before{content:none}.ros td:first-child,.ros th:first-child{position:sticky;left:0;background:#fff}}
+/* 團隊 */
+.ceo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px);align-items:end}.ceo .bust{display:block;width:100%;height:auto;max-width:400px;border-radius:20px 20px 0 0}.ceo>div:last-child{padding:clamp(28px,4vw,52px) 0;align-self:center}.ceo p{margin-top:12px;font-size:17px}
+@media(max-width:760px){.ceo{grid-template-columns:minmax(0,1fr)}.ceo .bust{max-width:260px;border-radius:16px}.ceo>div:last-child{padding-top:0}}
+.ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}@media(max-width:960px){.ppl{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pp{background:#fff;border-radius:16px;box-shadow:0 0 0 1.5px var(--line);overflow:hidden;display:flex;flex-direction:column}.pp .bust{display:block;width:100%;height:auto}.pp .tx{padding:12px 16px 14px;flex:1}.pp h3{font-size:20px}.pp .tx p{font-size:15px}.pp .r{font-weight:700;color:var(--green)}.pp .btn{margin:0 14px 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tabs button{min-height:44px;padding:0 18px;border:1.5px solid #a4949f;border-radius:10px;background:#fff;font-weight:500}.tabs button:hover{background:var(--pale)}.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.page{padding:clamp(22px,3vw,40px) 0 clamp(56px,7vw,92px)}.page>h1{margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--pale);border-radius:16px;padding:24px;position:sticky;top:96px}.box h2{font-size:23px;margin-bottom:10px}
+@media(max-width:940px){.box{position:static}}
+.rows div{display:grid;grid-template-columns:6.5em minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--line)}.rows dt{color:var(--soft)}.rows dd{font-weight:500;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:3px 12px;border-radius:8px;background:var(--mint);font-size:14px;font-weight:700}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag.hit{background:var(--sun)}
+.sec{margin-top:32px}.sec h2{font-size:24px;margin-bottom:10px}.sec p+p{margin-top:10px}
+.dot li{position:relative;padding-left:20px;margin-top:6px}.dot li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--go)}
+.prof{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center}.prof .bust{width:100%;border-radius:16px;display:block}
+@media(max-width:560px){.prof{grid-template-columns:minmax(0,1fr)}.prof .bust{max-width:220px}}
+/* 日期時段 */
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px 14px}
+.days button{flex:none;width:68px;border:1.5px solid #a4949f;border-radius:10px;background:#fff;padding:8px 0;line-height:1.3;font-size:14px}.days b{display:block;font:700 23px/1.25 var(--head)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:22px}.slots button{min-height:48px;border:1.5px solid #a4949f;border-radius:10px;background:#fff;font-weight:700}
+.days button:hover,.slots button:hover:not(:disabled){background:var(--sun)}
+.days [aria-pressed=true],.slots [aria-pressed=true]{background:var(--green)!important;border-color:var(--green);color:#fff}
+.slots :disabled{border-color:#ece6e8;background:#f4f0f1;color:#75686f;text-decoration:line-through;cursor:not-allowed;font-weight:400}
+.opt{display:grid;gap:8px;margin-bottom:22px}.opt label,.ck{display:flex;gap:12px;align-items:center;cursor:pointer}
+.opt label{border:1.5px solid #a4949f;border-radius:10px;padding:10px 14px}.opt label:has(:checked){background:var(--mint);border-color:var(--green)}
+.opt b{display:block;line-height:1.4}.opt img{display:none}
+input[type=radio],input[type=checkbox]{appearance:none;flex:none;width:23px;height:23px;margin:0;border:2px solid #7f6f7b;border-radius:6px;background:#fff center/15px no-repeat}
+input[type=radio]{border-radius:50%}input[type=radio]:checked{border:7px solid var(--green)}
+input[type=checkbox]:checked{border-color:var(--green);background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.4 3.4L13 5'/%3E%3C/svg%3E")}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #a4949f;border-radius:10px;cursor:pointer}.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label:hover{background:var(--pale)}.pick label:has(:checked){background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.pick label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:760px}.form .w{grid-column:1/-1}.form h2{grid-column:1/-1;font-size:23px;margin-top:14px}
+@media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}}
+.err{display:block;color:#a92a1a;font-size:14px;font-weight:500;margin-top:4px}.bad input,.bad select,.bad textarea{border-color:var(--go);background-color:#fff5f3}
+/* 方案 */
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;align-items:center;margin:26px 0}
+.pl{border-radius:18px;padding:26px;background:var(--pale);display:flex;flex-direction:column}.pl.hot{background:var(--green);color:#fff;padding-block:38px}
+.pl .m{font:700 36px/1.3 var(--head);margin:6px 0}.pl .tiny{color:inherit;opacity:.88}.pl ul{margin:14px 0 20px}.pl li{padding:7px 0;border-top:1px solid #00000016}.pl.hot li{border-color:#ffffff33}.pl .btn{margin-top:auto}.pl.hot .btn{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.pl.hot{padding-block:28px}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:15px 0;font-size:17px}details p{padding:0 0 18px;max-width:46em}
+.safe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.safe h3{margin-bottom:2px}@media(max-width:700px){.safe{grid-template-columns:minmax(0,1fr)}}
+/* 會員中心、後台 */
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--green);color:#fff;border-radius:16px;margin:20px 0 28px}.stat div{padding:16px 22px}.stat b{display:block;font:700 34px/1.25 var(--head)}
+@media(max-width:640px){.stat{grid-template-columns:repeat(2,minmax(0,1fr))}.stat div{padding:12px 18px}}
+.it{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.it .bust{width:76px;border-radius:12px;display:block}.it .cal{background:var(--blush);border-radius:12px;padding:8px 0 10px;text-align:center;line-height:1.3;font-size:14px}.it .cal b{display:block;font:700 26px/1.2 var(--head)}
+.it .acts{margin:0;justify-content:flex-end}
+@media(max-width:760px){.it{grid-template-columns:64px minmax(0,1fr)}.it .bust{width:64px}.it .acts{grid-column:1/-1;justify-content:flex-start}}
+.s{font-weight:700}.s.wait{color:#8a5200}.s.ok{color:var(--green)}.s.no{color:var(--soft)}
+.none{background:var(--pale);border-radius:16px;padding:24px;max-width:560px}.none h3{margin-bottom:4px}
+.yay{background:var(--mint);border-radius:16px;padding:18px 22px;margin:16px 0}.yay h2{font-size:23px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;background:var(--mint)}th,td{padding:10px 12px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:grid;grid-template-columns:5em minmax(0,1fr);border:0;padding:3px 0}td::before{content:attr(data-l);color:var(--soft)}}
+dialog{border:0;border-radius:18px;padding:26px;max-width:min(460px,calc(100% - 32px));color:var(--ink)}dialog::backdrop{background:#2c223099}dialog h2{font-size:23px;margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);opacity:0;background:var(--ink);color:#fff;border-radius:10px;padding:11px 22px;font-weight:500;z-index:50;transition:.3s;pointer-events:none;max-width:calc(100% - 32px)}#toast.on{transform:translate(-50%,0);opacity:1}
+footer{background:var(--ink);color:#e6dde4;padding:34px 0 38px}footer b{font:700 23px/1.5 var(--head);color:#fff}footer p{max-width:48em}
+</style>
+<main id="v"></main>
+<footer><div class="in"><b>兩張椅子</b><p>這是交友中心網站的製作範例，員工、活動、據點與價格都是虛構的。你填的資料只會存在這台裝置的瀏覽器，不會送出，也不會收費。未滿 18 歲請勿註冊。</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status"></div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],V=$('#v');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ═════ 1. 資料：活動、員工、據點、方案都改這裡 ═════ */
+const TAGS=['咖啡','爬山','電影','料理','閱讀','桌遊','音樂','攝影','旅行','運動','貓狗','甜點','展覽','露營'];
+// 插圖用的人物外觀，和會員無關 [膚色,髮色,髮型,衣服,底色,眼鏡]
+const LOOK=[[0,0,'bob',0,0,0],[1,0,'short',1,1,1],[0,1,'long',2,2,0],[1,0,'side',3,3,0],[1,2,'pony',1,1,0],[0,3,'curly',4,0,0],[1,0,'bun',3,3,1],[2,4,'mid',5,2,1],[0,3,'wavy',4,0,0],[2,0,'crop',0,1,0],[2,0,'curlyl',5,3,0],[1,0,'side',2,0,1],[0,1,'bob',1,2,1],[0,0,'short',4,3,0],[1,0,'bun',0,1,0],[2,4,'crop',3,2,0]];
+// 活動：w 幾週後、d 星期幾；m/f = [已報名, 名額]，any = 不分性別
+const EVENTS=[
+['speed','快速約會','八分鐘見面茶會',1,6,'14:00','17:00','臺北市','臺北店・三樓會客廳','27–38 歲',[9,12],[11,12],680,'每桌聊八分鐘，鈴聲響就換桌，三小時認識十二個人。桌上有話題卡，不怕冷場。',['開場與規則說明','十二輪一對一聊天','填寫想再見面的人']],
+['hike','戶外','郊山慢走聯誼',1,7,'08:30','13:00','新北市','集合：捷運站 1 號出口','25–42 歲',[6,10],[5,10],450,'一條兩小時的平緩步道，中途換隊友三次，下山一起吃午餐。',['分組與暖身','上山，途中換隊友','下山聚餐']],
+['cook','手作','一起做晚餐：兩人一爐',2,5,'18:30','21:30','臺中市','臺中店・共享廚房','28–40 歲',[7,8],[6,8],980,'抽籤配對，兩個人一起完成一道主菜，再全桌分享。不會做菜的人反而更受歡迎。',['抽籤配對、認識食材','兩人一組料理','共桌晚餐']],
+['movie','輕聯誼','老電影與散場宵夜',2,6,'18:00','21:30','臺南市','老戲院包場','25–45 歲',[8,15],[10,15],520,'先看一部輕鬆的老片，散場後分桌吃宵夜，話題自然就有了。',['入座與交換票根','電影放映','分桌宵夜']],
+['dog','輕聯誼','草地遛狗下午茶',3,7,'15:00','17:30','高雄市','河濱公園草坪','不限年齡',[4,20],null,300,'有狗帶狗，沒狗來摸狗。這一場不分性別名額，歡迎所有想認識新朋友的人。',['狗狗自我介紹','草地遊戲','下午茶交流']],
+['pottery','手作','陶藝拉坏約會課',3,6,'13:30','16:30','桃園市','陶藝教室','26–40 歲',[6,6],[4,6],1200,'兩個人一台拉坏機，輪流當對方的助手。作品燒好後可以一起回來拿。',['示範與分組','兩人合作拉坏','修整與留言卡']],
+['talk','戀愛課程','第一次見面聊什麼',2,3,'19:30','21:00','線上','視訊教室','不限年齡',[14,40],null,250,'由顧問帶大家練習開場、接話和結束話題，課後可以帶走一份聊天清單。',['三種開場方式','兩人練習','提問時間']],
+['style','戀愛課程','約會穿搭與拍照',4,6,'10:00','12:00','臺北市','臺北店・二樓教室','不限年齡',[9,16],null,600,'帶兩套平常會穿的衣服來，老師現場幫你搭配，再拍一張可以放在會員檔案的照片。',['看懂自己的比例','現場搭配','拍攝檔案照']]
+].map(a=>({id:a[0],k:a[1],t:a[2],w:a[3],d:a[4],s:a[5],e:a[6],city:a[7],place:a[8],age:a[9],m:a[10],f:a[11],fee:a[12],desc:a[13],flow:a[14]}));
+// 員工：姓, 職稱, 據點, 介紹, 外觀, 休假日(0=日), 上班, 下班。前八位是可以預約的顧問
+const STAFF=[
+['許','資深顧問','臺北店','擅長陪第一次加入、比較慢熱的會員，把期待說清楚。',[0,1,'bun',1,2,1],[1],10,19],
+['周','顧問','臺中店','擅長再婚與熟齡會員，也懂得怎麼談小孩的事。',[1,4,'side',5,1,0],[2],10,18],
+['江','顧問','臺北店','晚班為主，適合下班後才有空的會員。',[0,3,'bob',3,3,0],[3],14,22],
+['羅','顧問','高雄店','輪班族的好朋友，擅長找出兩個人重疊的時間。',[2,0,'curlyl',4,0,0],[4],13,22],
+['方','顧問','視訊','負責遠距與視訊見面，人在外縣市也能約。',[1,0,'short',2,3,1],[5],12,21],
+['鍾','顧問','臺北店','擅長工作變動大的會員，會先幫你排好備用時段。',[1,2,'wavy',1,1,0],[2],13,22],
+['石','顧問','臺中店','只接晚班和假日，平日白天忙的人找他最剛好。',[0,0,'mid',3,2,0],[1],15,22],
+['唐','顧問','高雄店','說話溫和直接，擅長約會後的回饋與建議。',[1,1,'bun',5,3,0],[5],10,19],
+['葉','臺北店店長','臺北店','安排會客室與當天接待，見面時有事就找她。',[1,2,'long',0,1,0],[1],12,22],
+['潘','臺中店店長','臺中店','記得每位會員喜歡坐哪個位子。',[0,0,'crop',1,2,0],[2],12,22],
+['簡','高雄店店長','高雄店','露臺座位和花都是他在照顧。',[2,0,'mid',3,0,0],[3],12,22],
+['溫','活動企劃','臺北店','設計聯誼流程和話題卡，負責讓場子不尷尬。',[0,3,'pony',2,3,0],[1],11,20],
+['傅','活動主持人','臺中店','帶快速約會和戶外活動，記名字特別快。',[1,3,'curly',0,2,0],[1],11,20],
+['沐','形象造型師','臺北店','幫你搭配約會穿搭，也負責檔案照拍攝。',[1,1,'wavy',5,0,0],[2],11,20],
+['游','身分核對專員','臺北店','核對證件與單身聲明，也處理安全通報。',[0,0,'side',1,1,1],[0,6],10,19],
+['康','會員服務','高雄店','改期、取消和退費，都由她協助到好。',[2,1,'bob',4,2,0],[3],13,22]
+].map(a=>({x:a[0],n:a[0]+' OO',r:a[1],at:a[2],d:a[3],look:a[4],off:a[5],a:a[6],b:a[7]})),CON=STAFF.slice(0,8);
+const CEO={n:'沈 OO',look:[0,1,'bob',5,0,0],p:['我以前也參加過聯誼。最累的不是見面，是填一堆資料、等一通電話，最後約到一個兩個人都不方便的時間。','所以兩張椅子先問的不是條件，而是你什麼時候有空。有人只有平日晚上，有人只有假日，有人每週班表都不一樣，這些都應該由我們來配合，不是請你請假。','我們也不把會員放在網站上讓人挑。你的資料只有顧問看得到，等雙方都願意見面，才會互相介紹。']};
+const SHOPS=['臺北店','臺中店','高雄店'],SEAT=['臺北店','臺中店','高雄店','視訊見面'];
+const PLAN=[{id:'free',n:'體驗會員',p:0,q:1,li:['1 次一對一排約','聯誼活動依場次付費','1 次顧問諮詢'],s:'先試試看，不用付費'},
+{id:'season',n:'一季會員',p:12800,q:6,li:['6 次一對一排約','聯誼活動 9 折','專屬顧問，每月諮詢 1 次','約會後回饋與建議'],s:'效期 3 個月，平均每兩週見一個人'},
+{id:'half',n:'半年會員',p:22800,q:12,li:['12 次一對一排約','聯誼活動 8 折','專屬顧問，諮詢不限次數','檔案照拍攝 1 次'],s:'效期 6 個月，時間比較寬鬆'}];
+/* ═════ 2. 插畫 ═════ */
+const SK=['#f8d3b8','#efbf9d','#d79c74'],HR=['#2e2530','#5b3a2c','#7a4a30','#9a6238','#6f6a70'],CL=['#cf3a26','#1f5c55','#e8b04a','#4d6a9c','#d98a8f','#4a3d52'],BG=['#ffdfdc','#d7ebe4','#ffe9bd','#dfe3f2'];
+const el=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,ci=(x,y,r,f)=>el(x,y,r,r,f),re=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,pa=(d,f)=>`<path d="${d}" fill="${f}"/>`,li=(d,s,w=4)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function head([sk,h,st,c,,gl]){const s=SK[sk],k=HR[h],t=CL[c];let b='',f='';
+ const crop=pa('M-36-6Q-41-50 0-51 41-50 36-6 31-25 20-29-4-22-28-27-33-18-36-6z',k),part=pa('M-37 4Q-42-49 4-50 42-48 37 4 33-20 10-36-10-14-32-10-35-4-37 4z',k);
+ if(st==='bob'){b=pa('M-45 0Q-46-57 0-57 46-57 45 0L46 30Q38 44 24 36H-24Q-38 44-46 30z',k);f=pa('M-37-4Q-38-49 0-49 38-49 37-4 26-15 0-15-26-15-37-4z',k)}
+ if(st==='long'){b=pa('M-44 0Q-46-57 0-57 46-57 44 0L52 72Q0 88-52 72z',k);f=part}
+ if(st==='wavy'){b=pa('M-44-4Q-46-57 0-57 46-57 44-4 58 16 48 34 60 54 44 72H-44Q-60 54-48 34-58 16-44-4z',k);f=part}
+ if(st==='pony'){b=pa('M26-42Q66-40 60 10 58 40 44 54 50 10 30-14z',k);f=crop}
+ if(st==='bun'){b=ci(0,-60,19,k);f=part}
+ if(st==='curlyl')b=[[-40,-22],[-46,4],[-44,30],[40,-22],[46,4],[44,30],[-24,-44],[0,-50],[24,-44]].map(p=>ci(...p,20,k)).join('');
+ if(st==='curlyl'||st==='curly')f=[[-30,-28],[-16,-40],[2,-44],[20,-40],[32,-27]].map(p=>ci(...p,14,k)).join('');
+ if(st==='short')f=pa('M-37 0Q-44-52 2-52 44-52 37 0 34-20 24-26 6-18-14-28-30-26-37 0z',k);
+ if(st==='side')f=pa('M-37 2Q-46-44-10-54 40-60 40-14L37 2Q32-20 20-30-10-16-31-24-36-12-37 2z',k);
+ if(st==='crop')f=pa('M-36-10Q-38-49 0-49 38-49 36-10 28-30 0-31-28-30-36-10z',k);
+ if(st==='mid'){b=pa('M-41-4Q-44-54 0-54 44-54 41-4L42 20H-42z',k);f=part}
+ return b+pa('M-72 120Q-70 62-26 56H26Q70 62 72 120z',t)+pa('M-14 28H14V56Q0 72-14 56z',s)+pa('M-14 40Q0 52 14 40V48Q0 58-14 48z','#00000014')+li('M-19 57Q0 78 19 57','#ffffff66',4)+el(-36,2,6,9,s)+el(36,2,6,9,s)+el(0,0,35,41,s)+f+ci(-13,2,3.4,'#2c2230')+ci(13,2,3.4,'#2c2230')+li('M-20-9q7-5 13-1M7-10q7-4 13 1',k,2.6)+li('M-9 18Q0 27 9 18','#a9443a',3)+el(-22,13,6,4,'#f0806e55')+el(22,13,6,4,'#f0806e55')+(gl?`<g fill="#ffffff44" stroke="#4a3d52" stroke-width="2.4"><circle cx="-14" cy="2" r="11"/><circle cx="14" cy="2" r="11"/><path d="M-3 1q3-3 6 0"/></g>`:'')}
+const bust=l=>`<svg class="bust" viewBox="-100 -84 200 180" aria-hidden="true">${re(-100,-84,200,180,BG[l[4]])}${ci(46,-30,62,'#ffffff55')}${head(l)}</svg>`;
+const at=(l,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${head(l)}</g>`,P=i=>LOOK[i];
+const chair=(x,y,c,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)">${re(-64,-150,16,220,c,7)}${re(-58,-150,14,120,c,7)}${re(-58,-20,104,16,c,7)}${re(30,-10,13,80,c,5)}</g>`;
+const cup=(x,y,c)=>pa(`M${x} ${y}h36v14q0 16-18 16t-18-16z`,c)+li(`M${x+36} ${y+4}q13 0 11 9t-13 7`,c,4);
+const wrap=(bg,x)=>`<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${re(0,0,480,270,bg)}${x}</svg>`;
+const SC={
+speed:()=>wrap('#ffe9bd',ci(240,60,40,'#fff')+ci(240,60,33,'#ffdfdc')+li('M240 60V38M240 60l15 9','#2c2230',4)+at(P(0),120,128,1)+at(P(1),360,128,1)+re(0,214,480,56,'#cf3a26')+re(0,214,480,9,'#e2604c')+cup(196,186,'#fff')+cup(252,186,'#d7ebe4')),
+hike:()=>wrap('#d3e9ee',ci(394,58,28,'#ffe3a3')+pa('M0 190L110 74l70 66 92-108 208 170v68H0z','#8fc0ab')+pa('M272 32l38 31-24 9-14-10-20 12z','#fff')+pa('M0 214q240-70 480-4v60H0z','#5d9c86')+at(P(6),170,170,.95)+at(P(11),300,166,.95)+re(108,238,20,40,'#e8b04a',8)+re(344,234,20,40,'#4d6a9c',8)),
+cook:()=>wrap('#ffdfdc',re(40,24,400,12,'#c98d63',4)+re(70,-2,34,26,'#1f5c55',6)+re(116,2,28,22,'#e8b04a',6)+re(340,-4,40,28,'#fff',6)+at(P(8),150,126,1)+at(P(5),330,126,1)+re(0,212,480,58,'#1f5c55')+re(0,212,480,9,'#3b7d75')+pa('M186 176h108l-9 36h-90z','#2c2230')+re(292,180,64,10,'#2c2230',5)+ci(220,174,11,'#e8604c')+ci(244,170,12,'#8fc07a')+ci(264,175,10,'#e8b04a')+li('M218 148q-9-11 0-22M244 144q-9-11 0-22M270 148q-9-11 0-22','#fff',4)),
+movie:()=>wrap('#3d3048',re(110,14,260,112,'#fff6e2',6)+ci(240,66,36,'#ffd9a0')+li('M218 70q22 22 44 0','#cf3a26',5)+[40,130,220,310,400].map(x=>re(x-38,206,76,70,'#8d2b20',14)).join('')+at(P(12),176,184,.8)+at(P(7),304,184,.8)+re(0,240,480,30,'#a93a2c')+pa('M214 194h52l-7 54h-38z','#fff')+pa('M227 194h13l-1 54h-10zM250 194h9l-6 54h-7z','#cf3a26')+[[222,190],[236,184],[250,186],[260,192]].map(p=>ci(...p,10,'#ffe3a3')).join('')),
+dog:()=>wrap('#cfe9f0',ci(70,54,26,'#ffe3a3')+pa('M0 170q130-60 260-20t220-20v140H0z','#9ccfa2')+pa('M0 216q240-40 480 0v54H0z','#6faf85')+at(P(9),128,150,.98)+at(P(4),370,150,.98)+`<g transform="translate(246 206)">${el(0,46,58,7,'#2c223022')}${pa('M-42 44Q-48-2-6-6 40-8 42 44z','#d79c5f')}${ci(4,-28,30,'#e3ad72')}${pa('M-22-46q-22 4-18 38 14 0 22-20zM28-46q22 4 18 38-14 0-22-20z','#a96c3c')}${el(4,-16,14,11,'#fff3df')}${el(4,-21,6,4,'#2c2230')}${ci(-7,-33,3.4,'#2c2230')}${ci(15,-33,3.4,'#2c2230')}${li('M4-16v5q-6 6-10 1M4-11q6 6 10 1','#2c2230',2)}${re(-15,-1,38,8,'#cf3a26',4)}</g>`),
+pottery:()=>wrap('#dfe3f2',re(300,30,150,10,'#c98d63',4)+pa('M322 30q-10-18 4-28h16q12 12 2 28z','#cf3a26')+re(368,4,26,26,'#1f5c55',6)+re(410,8,24,22,'#fff',6)+at(P(14),140,128,1)+at(P(3),344,132,1)+re(0,232,480,38,'#a8714c')+el(240,226,84,14,'#7a6a78')+el(240,220,84,14,'#9b8b98')+pa('M206 158q-14 34 8 62h52q22-28 8-62z','#d98e6c')+pa('M240 158h34q14 28-8 62h-26z','#c67a58')+el(240,158,34,9,'#a85f42')+li('M182 196q14-14 26-8M298 196q-14-14-26-8','#efbf9d',15)),
+talk:()=>wrap('#d7ebe4',re(38,28,404,216,'#2c2230',16)+re(50,40,186,192,'#ffdfdc',8)+re(244,40,186,192,'#ffe9bd',8)+`<clipPath id="ka"><rect x="50" y="40" width="186" height="192" rx="8"/></clipPath><clipPath id="kb"><rect x="244" y="40" width="186" height="192" rx="8"/></clipPath><g clip-path="url(#ka)">${at(STAFF[0].look,143,146,1.05)}</g><g clip-path="url(#kb)">${at(P(13),337,146,1.05)}</g>`+pa('M176 54h50a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-28l-14 12v-12h-8a8 8 0 0 1-8-8V62a8 8 0 0 1 8-8z','#fff')+li('M182 66h34M182 77h22','#cf3a26',4)),
+style:()=>wrap('#ffe9bd',li('M60 40H420','#7a4a30',7)+[[110,'#cf3a26'],[176,'#1f5c55'],[242,'#4d6a9c']].map(([x,c])=>li(`M${x} 40v14l-24 16M${x} 54l24 16`,'#7a4a30',4)+pa(`M${x-24} 68l-22 22 14 16 10-8v82h44V98l10 8 14-16-22-22q-24 14-48 0z`,c)).join('')+re(316,64,120,178,'#c98d63',50)+re(325,73,102,160,'#dff0f3',44)+`<clipPath id="kc"><rect x="325" y="73" width="102" height="160" rx="44"/></clipPath><g clip-path="url(#kc)">${at(P(10),376,164,.86)}</g>`+re(0,250,480,20,'#e8b04a'))
+};
+const HERO=()=>`<svg viewBox="0 0 640 470" role="img" aria-label="兩個人坐在窗邊的椅子上聊天">${pa('M60 470V170Q60 20 210 20h220q150 0 150 150v300z','#fff')}${pa('M80 470V174Q80 40 212 40h216q132 0 132 134v296z','#f5b9a6')}${ci(320,166,74,'#ffe3a3')}${pa('M80 292q90-60 176-24t150-30 154 20v212H80z','#c97d78')}${pa('M80 326q120-40 240-10t240-16v170H80z','#99525c')}${[[120,300,30,60],[158,286,34,74],[470,282,38,80],[516,304,30,58]].map(a=>re(...a,'#5c3a4c',3)+re(a[0]+7,a[1]+12,6,9,'#ffe3a3')+re(a[0]+18,a[1]+30,6,9,'#ffe3a3')).join('')}${li('M320 40V330M80 216H560','#fff',9)}${re(0,404,640,66,'#1f5c55')}${chair(150,390,'#cf3a26')}${chair(490,390,'#ffe3a3',-1)}
+${pa('M132 380q-6-116 62-120 60 2 58 84l-10 40z','#cf3a26')}${pa('M508 380q6-116-62-120-60 2-58 84l10 40z','#4d6a9c')}${at([0,1,'wavy',0,0,0],196,214,1.12)}${at([1,0,'side',3,0,1],444,214,1.12)}${li('M196 330q40 34 78 8','#f8d3b8',19)}${li('M444 330q-40 34-78 8','#efbf9d',19)}
+${el(320,352,128,17,'#fff')}${el(320,348,128,17,'#fff7ef')}${re(311,364,18,88,'#fff')}${el(320,454,58,9,'#fff')}${cup(258,316,'#cf3a26')}${cup(348,316,'#1f5c55')}${pa('M306 344q-4-32 14-34 18 2 14 34z','#e8b04a')}${li('M320 312V270M320 292q-16-6-18-20M320 284q14-4 18-18','#1f5c55',4)}${ci(320,264,12,'#fff')}${ci(302,268,9,'#fff')}${ci(338,262,9,'#fff')}${ci(320,264,4,'#e8b04a')}</svg>`;
+/* ═════ 3. 日期、儲存 ═════ */
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},WK='日一二三四五六',add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},today=()=>iso(new Date());
+const day=s=>{const d=D(s);return`${d.getMonth()+1} 月 ${d.getDate()} 日（${WK[d.getDay()]}）`},money=n=>n?'NT$ '+n.toLocaleString('en-US'):'免費';
+const mon=(()=>{const d=new Date();return add(d,-(d.getDay()+6)%7)})();for(const e of EVENTS)e.date=iso(add(mon,e.w*7+e.d-1));EVENTS.sort((a,b)=>a.date.localeCompare(b.date));
+const KEY='two-chairs-demo-v2',NEW={me:null,plan:'free',dates:[],evs:[],cons:[],draft:null,next:'',pre:'',last:null,other:null};
+let S={...NEW};try{const o=JSON.parse(localStorage.getItem('two-chairs-demo-v1')||'null'),n=JSON.parse(localStorage.getItem(KEY)||'null');S={...NEW,...(n||(o?{me:o.me,plan:o.plan,evs:o.evs,cons:o.cons}:{}))};localStorage.removeItem('two-chairs-demo-v1')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 時段：星期(1–7) + 第幾格(0–5)，中心每天 10:00–22:00
+const BAND=[10,12,14,16,18,20],DOW=['一','二','三','四','五','六','日'],cells=(ds,bs)=>ds.flatMap(d=>bs.map(b=>d+'-'+b)),ALL=[1,2,3,4,5,6,7],WD=[1,2,3,4,5];
+const PRE={night:['平日晚上','下班後 18:00–22:00',cells(WD,[4,5])],week:['只有假日','週六、週日整天',cells([6,7],[0,1,2,3,4,5])],day:['平日白天','10:00–18:00',cells(WD,[0,1,2,3])],mix:['平日晚上加假日','最容易配對',[...cells(WD,[4,5]),...cells([6,7],[0,1,2,3,4,5])]]};
+const kind=a=>{for(const k in PRE)if(PRE[k][2].length===a.length&&PRE[k][2].every(x=>a.includes(x)))return PRE[k][0];return'自訂時段'};
+if(!S.other)S.other=[['R-1021','night','new'],['R-1022','week','new'],['R-1023','day','wait'],['R-1024','mix','ok']].map((a,i)=>({id:'x'+i,no:a[0],sl:PRE[a[1]][2],pl:[i%4],off:[],st:a[2],...(i>1?{date:iso(add(mon,i===2?9:12)),t:i===2?'14:00':'19:00',seat:i%4}:{})}));
+const evt=id=>EVENTS.find(e=>e.id===id),plan=()=>PLAN.find(p=>p.id===S.plan);
+const spent=()=>S.dates.filter(d=>d.st!=='no').length,quota=()=>Math.max(0,plan().q-spent());
+const mineAt=(d,t,skip)=>[...S.dates.filter(x=>['wait','ok'].includes(x.st)),...S.cons].some(x=>x.id!==skip&&x.date===d&&x.t===t);
+const hash=s=>[...s].reduce((a,c)=>(a*33^c.charCodeAt(0))>>>0,5381),TIMES=Array.from({length:12},(_,i)=>i+10+':00');
+const open=(w,d,t,skip)=>{const c=CON[w],h=parseInt(t);return!c.off.includes(D(d).getDay())&&h>=c.a&&h<c.b&&hash('c'+w+d+t)%5>0&&!mineAt(d,t,skip)};
+const uid=()=>Date.now().toString(36)+(Math.random()*1e3|0);
+let tm;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2800)};
+function ask(t,m,y,fn){const d=$('#dlg');d.innerHTML=`<h2 id="dt">${esc(t)}</h2><p>${esc(m)}</p><div class="acts"><button class="btn" id="dy">${y}</button><button class="btn sub" id="dn">先不要</button></div>`;d.showModal();$('#dn').onclick=()=>d.close();$('#dy').onclick=()=>{d.close();fn()}}
+// 需要會員才能用的功能：先記住要去哪裡，註冊完自動帶回來
+const need=()=>{if(S.me)return true;S.next=location.hash.slice(1);save();location.hash='join';toast('先花一分鐘註冊，完成後會帶你回來');return false};
+const gcal=(t,d,s,e,p)=>{const f=x=>d.replace(/-/g,'')+'T'+x.replace(':','')+'00';return`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${f(s)}/${f(e)}&ctz=Asia/Taipei&location=${encodeURIComponent(p)}`};
+const later=(t,n=1)=>p2(+t.slice(0,2)+n)+t.slice(2);
+/* ═════ 4. 共用元件 ═════ */
+const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+const seats=e=>{const b=(l,a,c)=>`<span>${l}</span><div class="bar ${c}"><i style="width:${a[0]/a[1]*100}%"></i></div><span>${a[1]-a[0]?`剩 ${a[1]-a[0]} 位`:'額滿'}</span>`,x=S.evs.find(v=>v.id===e.id&&v.date===e.date),m=[...e.m],f=e.f&&[...e.f];if(x)(e.f&&x.g==='女'?f:m)[0]++;return`<div class="seat">${e.f?b('男生',m,'b')+b('女生',f,''):b('名額',m,'')}</div>`};
+const evCard=e=>`<a class="ev" href="#e-${e.id}">${SC[e.id]()}<div><span class="d">${day(e.date)} ${e.s}</span><h3>${e.t}</h3><p class="tiny">${e.city}，${e.age}</p>${seats(e)}<div class="fee"><span>${money(e.fee)}</span><span>${S.evs.some(v=>v.id===e.id&&v.date===e.date)?'已報名':e.k}</span></div></div></a>`;
+function picker(box,who,st,done,skip){const ds=Array.from({length:14},(_,i)=>iso(add(new Date(),i+2)));if(!ds.includes(st.date)){st.date=ds.find(d=>TIMES.some(t=>open(who,d,t,skip)));st.t=''}
+ const dr=(foc)=>{box.innerHTML=`<span class="lab">日期</span><div class="days">${ds.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===st.date}" aria-label="${day(d)}">${D(d).getMonth()+1} 月<b>${D(d).getDate()}</b>週${WK[D(d).getDay()]}</button>`).join('')}</div><span class="lab">時段</span><div class="slots">${TIMES.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===st.t}" ${open(who,st.date,t,skip)?'':'disabled'}>${t}</button>`).join('')}</div>`;if(foc){const s=$('.days',box);s.scrollLeft=sl;$(foc,box)?.focus({preventScroll:true})}done()};let sl=0;
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;sl=$('.days',box).scrollLeft;if(b.dataset.d){st.date=b.dataset.d;st.t='';dr(`[data-d="${st.date}"]`)}else{st.t=b.dataset.t;dr(`[data-t="${st.t}"]`)}};dr()}
+/* ═════ 5. 首頁 ═════ */
+const CITY=['臺北市','新北市','桃園市','臺中市','臺南市','高雄市'];
+const FAQ=[['加入要準備什麼？','線上註冊只要填基本資料。第一次見面前，請帶身分證到店或用視訊讓顧問確認本人，並簽署單身聲明。證件只核對，不會上傳到網站。'],['別人看得到我的資料嗎？','看不到。網站上不公開任何會員資料，只有負責的顧問看得到。雙方都同意見面後，顧問才會互相介紹。'],['只有晚上或假日有空，可以約嗎？','可以。中心每天開到晚上 10 點，最晚可以約 21:00 開始。你只要勾選每週方便的時段，顧問會找時間重疊的對象。'],['約好之後可以改時間嗎？','可以。會員中心可以隨時修改可見面的時段或取消，見面前一天都能自己處理，不用打電話。'],['對方沒有答應會扣次數嗎？','不會。對方婉拒或你自己取消，次數都會退回來。'],['方案可以退費嗎？','可以。範例設定為簽約後 7 天內未使用可全額退費，之後依未使用的次數計算，條款會在付款前完整列出。']];
+const mini=a=>`<div class="mini" aria-hidden="true">${BAND.flatMap((_,b)=>ALL.map(d=>`<i class="${a.includes(d+'-'+b)?'on':''}"></i>`)).join('')}</div>`;
+const types=()=>`<div class="types">${Object.entries(PRE).map(([k,v])=>`<a href="#date-${k}">${mini(v[2])}<h3>${v[0]}</h3><p class="tiny">${v[1]}</p></a>`).join('')}</div>`;
+function vHome(){V.innerHTML=`<section class="hero"><div class="in"><div><h1 tabindex="-1">你坐一張椅子，<br>另一張我們幫你約</h1><p>告訴我們什麼時候有空、想認識什麼樣的人。顧問找到合適的對象，再把時間傳給你選。</p><form class="finder" id="ff" style="grid-template-columns:minmax(0,1fr)"><div><span class="lab">你什麼時候方便見面？</span><div class="pick">${Object.entries(PRE).map(([k,v],i)=>`<label><input type="radio" name="w" value="${k}" ${i?'':'checked'}>${v[0]}</label>`).join('')}</div></div><button class="btn">開始排約</button><p class="tiny" style="margin:0">每天 10:00–22:00 都可以安排見面</p></form></div><div class="art">${HERO()}</div></div></section>
+<section class="band"><div class="in"><div class="hd"><h2>最近的聯誼活動</h2><a class="link" href="#events">看全部活動</a></div><div class="cards">${EVENTS.filter(e=>e.k!=='戀愛課程').slice(0,3).map(evCard).join('')}</div></div></section>
+<section class="band g"><div class="in"><h2 style="margin-bottom:30px">一對一排約怎麼進行</h2><ol class="how"><li><h3>勾選有空的時段</h3><p>平日晚上、假日，或是每天不一樣，都可以。</p></li><li><h3>說明想認識的人</h3><p>年齡、居住地、交往期待，還有不能接受的事。</p></li><li><h3>顧問配對，傳時間給你</h3><p>只找時間對得上的人，再提出三個時段讓你選。</p></li><li><h3>見面與回饋</h3><p>見面後各自回覆感受，雙方都願意才交換聯絡方式。</p></li></ol></div></section>
+<section class="band p"><div class="in"><h2>你的時間是哪一種？</h2><p style="margin:4px 0 20px">點一個最接近的，下一步還可以一格一格調整。橫向是週一到週日，直向是早上到晚上。</p>${types()}</div></section>
+<section class="band"><div class="in"><h2 style="margin-bottom:20px">見面之前，先把安全做好</h2><div class="safe"><div><h3>本人與單身確認</h3><p>每位會員都要核對身分證，並簽署單身聲明。</p></div><div><h3>不公開會員資料</h3><p>網站上看不到任何會員，資料只有負責的顧問能看。</p></div><div><h3>在店裡或視訊見面</h3><p>第一次見面安排在據點，現場有工作人員。</p></div><div><h3>談到錢就停下來</h3><p>有人向你借錢、推薦投資，請立刻告訴顧問，也可以撥打 165 反詐騙專線。</p></div></div></div></section>
+<section style="background:var(--blush)"><div class="in ceo"><div><svg class="bust" viewBox="-86 -66 172 160" aria-hidden="true">${head(CEO.look)}</svg></div><div><h2>執行長 ${CEO.n}</h2><p>${CEO.p[1]}</p><div class="acts"><a class="btn sub" href="#team">認識我們的團隊</a></div></div></div></section>
+<section class="band p"><div class="in"><h2 style="margin-bottom:10px">常見問題</h2>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}<div class="acts"><a class="btn" href="#date">開始排約</a><a class="btn sub" href="#consult">先預約顧問聊聊</a></div></div></section>`;
+$('#ff').onsubmit=e=>{e.preventDefault();location.hash='date-'+$('[name=w]:checked').value}}
+/* ═════ 團隊介紹 ═════ */
+const off2=a=>'週'+a.map(d=>WK[d]).join('、')+'休';
+function vTeam(){const card=(p,i)=>`<article class="pp">${bust(p.look)}<div class="tx"><h3>${p.n}</h3><p class="r">${p.r}</p><p>${p.d}</p><p class="tiny" style="margin-top:6px">${p.at}<br>${p.a}:00–${p.b}:00<br>${off2(p.off)}</p></div>${i<8?`<a class="btn sm" href="#consult-${i}">預約諮詢</a>`:''}</article>`;
+V.innerHTML=`<section style="background:var(--blush)"><div class="in ceo"><div><svg class="bust" viewBox="-86 -66 172 160" aria-hidden="true">${head(CEO.look)}</svg></div><div><h1 tabindex="-1">執行長的話</h1>${CEO.p.map(x=>`<p>${x}</p>`).join('')}<p><b>執行長 ${CEO.n}</b></p></div></div></section><div class="in page"><h2>戀愛顧問</h2><p style="margin-bottom:18px">從第一次諮詢到見面後的回饋，都由同一位顧問負責。</p><div class="ppl">${CON.map(card).join('')}</div><h2 style="margin-top:48px">店長、活動與會員服務</h2><p style="margin-bottom:18px">見面當天、聯誼活動和會員安全，由他們照顧。</p><div class="ppl">${STAFF.slice(8).map((p,i)=>card(p,i+8)).join('')}</div></div>`}
+/* ═════ 6. 聯誼活動 ═════ */
+let ek='';
+function vEvents(){const ks=['',...new Set(EVENTS.map(e=>e.k))];V.innerHTML=`<div class="in page"><h1 tabindex="-1">聯誼活動</h1><p>男女名額分開計算，比例才會平均。不分性別的場次會另外標示。</p><div class="tabs">${ks.map(k=>`<button data-k="${k}" aria-pressed="${k===ek}">${k||'全部'}</button>`).join('')}</div><div class="cards" id="g"></div></div>`;
+ const dr=()=>$('#g').innerHTML=EVENTS.filter(e=>!ek||e.k===ek).map(evCard).join('');dr();$('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;ek=b.dataset.k;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));dr()}}
+const off=()=>S.me?{free:1,season:.9,half:.8}[S.plan]:1;
+function vEvent(id){const e=evt(id);if(!e)return miss();const r=S.evs.find(v=>v.id===id&&v.date===e.date),g=S.me?.g,full=e.f?(g?(g==='女'?e.f:e.m)[0]>=(g==='女'?e.f:e.m)[1]:false):e.m[0]>=e.m[1],fee=Math.round(e.fee*off()),lim=e.age.match(/\d+/g),old=S.me&&lim&&(ageOf(S.me.bd)<+lim[0]||ageOf(S.me.bd)>+lim[1]);
+ V.innerHTML=`<div class="in page"><a class="link" href="#events">回到聯誼活動</a><div class="two"><div><div class="pic" style="border-radius:16px;overflow:hidden">${SC[id]()}</div><div class="sec"><span class="tag">${e.k}</span><h1 tabindex="-1" style="margin:8px 0 10px">${e.t}</h1><p>${e.desc}</p></div><div class="sec"><h2>活動流程</h2><ul class="dot">${e.flow.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="sec"><h2>參加須知</h2><ul class="dot"><li>報到時請出示身分證，確認年齡與本人</li><li>活動結束後可以勾選想再見面的人，雙方都勾選才會通知</li><li>三天前可以免費取消，名額會讓給候補的人</li></ul></div></div>
+ <aside class="box"><h2>${r?'你已經報名了':'報名這場活動'}</h2><dl class="rows"><div><dt>日期</dt><dd>${day(e.date)}</dd></div><div><dt>時間</dt><dd>${e.s}–${e.e}</dd></div><div><dt>地點</dt><dd>${e.city==='線上'?'':e.city+' '}${e.place}</dd></div><div><dt>年齡</dt><dd>${e.age}</dd></div><div><dt>費用</dt><dd>${money(fee)}${fee<e.fee?`（原價 ${money(e.fee)}）`:''}</dd></div></dl>${seats(e)}<div class="acts">${r?`<a class="btn" href="#me">到會員中心查看</a>`:`<button class="btn" id="go" ${full||old?'disabled':''} style="width:100%">${old?'年齡不在這一場的範圍':full?(e.f?g+'生名額已滿':'名額已滿'):S.me?'確認報名':'註冊並報名'}</button>`}</div>${r?'':'<p class="tiny" style="margin-top:10px">活動當天現場付款，資料直接使用會員檔案，不用重填。</p>'}</aside></div></div>`;
+ if($('#go'))$('#go').onclick=()=>{if(!need())return;S.evs.push({id,date:e.date,g:S.me.g,fee});save();vEvent(id);toast('報名成功，已經放進會員中心')}}
+/* ═════ 7. 一對一排約：條件＋可見面時段，由顧問配對 ═════ */
+const AIM=['先當朋友，慢慢認識','穩定交往','以結婚為前提'],ages=Array.from({length:53},(_,i)=>i+18);
+const chips=(n,a,v,ty='checkbox')=>`<div class="pick">${a.map(x=>`<label><input type="${ty}" name="${n}" value="${x}" ${[].concat(v).includes(x)?'checked':''}>${x}</label>`).join('')}</div>`;
+const vals=n=>$$(`[name=${n}]:checked`).map(x=>x.value);
+function vDate(id){const was=S.dates.find(d=>d.id===id);if(!need())return;
+ if(!was&&!quota()){V.innerHTML=`<div class="in page"><h1 tabindex="-1">排約次數用完了</h1><p>目前是${plan().n}，${plan().q} 次都已經使用。選擇方案後可以馬上繼續約。</p><div class="acts"><a class="btn" href="#plans">看方案費用</a><a class="btn sub" href="#me">回會員中心</a></div></div>`;return}
+ const my=ageOf(S.me.bd),l=was||S.last||{g:S.me.like==='都'?'都可以':S.me.like+'生',a1:Math.max(18,my-5),a2:Math.min(70,my+5),city:[],edu:'不限',mar:['未婚'],smoke:'希望不抽菸',aim:AIM[1],tags:[],sl:[],off:[],pl:[S.me.city==='臺中市'?1:['臺南市','高雄市'].includes(S.me.city)?2:0],way:['喝咖啡'],len:'1 小時',note:''};
+ let sl=[...(!was&&PRE[id]?PRE[id][2]:l.sl)],no=[...l.off];const ds=Array.from({length:14},(_,i)=>iso(add(new Date(),i+2)));no=no.filter(d=>ds.includes(d));
+ V.innerHTML=`<div class="in page"><h1 tabindex="-1">${was?'修改排約 '+was.no:'一對一排約'}</h1><p>每天 10:00–22:00 都可以安排，最晚 21:00 開始。你的資料只有顧問看得到。</p><form class="two" id="df" style="margin-top:24px" novalidate><div>
+ <section class="blk"><h2>你每週什麼時候有空？</h2><p>先選一種，再點格子微調。點星期或時間可以整排一起選。</p><div class="pick" id="pr" style="margin-top:14px">${Object.entries(PRE).map(([k,v])=>`<button type="button" class="btn sub sm" data-pre="${k}">${v[0]}</button>`).join('')}<button type="button" class="btn sub sm" data-pre="">清空</button></div><div class="wk" id="wk"></div><p class="tiny" id="wn" aria-live="polite"></p>
+ <div style="margin-top:18px"><span class="lab">最近兩週，哪幾天剛好不行？ <small class="tiny">選填</small></span><div class="pick off" id="of">${ds.map(d=>`<button type="button" data-o="${d}" aria-pressed="${no.includes(d)}">${D(d).getMonth()+1}/${D(d).getDate()} ${WK[D(d).getDay()]}</button>`).join('')}</div></div></section>
+ <section class="blk"><h2>想認識什麼樣的人？</h2><div class="fs"><div><span class="lab">性別</span>${chips('g',['女生','男生','都可以'],l.g,'radio')}</div><div><span class="lab">年齡</span><div class="rng"><select id="a1" aria-label="最小年齡">${opts(ages,l.a1)}</select>到<select id="a2" aria-label="最大年齡">${opts(ages,l.a2)}</select>歲</div></div><div><span class="lab">居住地 <small class="tiny">不選就是都可以</small></span>${chips('city',CITY,l.city)}</div><div><span class="lab">交往期待</span>${chips('aim',AIM,l.aim,'radio')}</div><div><span class="lab">可以接受的婚姻狀況</span>${chips('mar',['未婚','離婚','喪偶','有小孩'],l.mar)}</div><div><span class="lab">學歷</span>${chips('edu',['不限','大專以上','碩士以上'],l.edu,'radio')}</div><div><span class="lab">抽菸</span>${chips('smoke',['希望不抽菸','不介意'],l.smoke,'radio')}</div><div><span class="lab">希望有共同興趣 <small class="tiny">選填</small></span>${chips('tags',TAGS,l.tags)}</div></div></section>
+ <section class="blk"><h2>想怎麼見面？</h2><div class="fs"><div><span class="lab">可以去的地點</span>${chips('pl',SEAT,l.pl.map(i=>SEAT[i]))}</div><div><span class="lab">見面方式</span>${chips('way',['喝咖啡','一起吃飯','附近散步'],l.way)}</div><div><span class="lab">第一次見面多久</span>${chips('len',['1 小時','2 小時'],l.len,'radio')}</div><label class="f"><span>想讓顧問知道的事 <small>選填</small></span><textarea id="nt" rows="3" maxlength="200" placeholder="例如：每兩週輪一次夜班、對海鮮過敏">${esc(l.note)}</textarea></label></div></section></div>
+ <aside class="box"><h2>排約內容</h2><dl class="rows" id="sm"></dl><p class="tiny" style="margin:12px 0">${was?'修改不會多扣次數，顧問會用新的時段重新配對。':`使用 1 次排約，送出後剩 ${quota()-1} 次。取消或沒有配對成功都會退回。`}</p><p class="err" id="er" role="alert"></p><button class="btn" style="width:100%">${was?'儲存修改':'送出排約'}</button></aside></form></div>`;
+ const wk=f=>{$('#wk').innerHTML=`<span></span>${ALL.map(d=>`<button type="button" class="hd1 ${d>5?'we':''}" data-col="${d}" aria-label="整個週${DOW[d-1]}">${DOW[d-1]}</button>`).join('')}`+BAND.map((h,b)=>`<button type="button" class="hd1" data-row="${b}" aria-label="每天 ${h}:00 到 ${h+2}:00">${h}–${h+2}</button>`+ALL.map(d=>`<button type="button" class="c" data-x="${d}-${b}" aria-pressed="${sl.includes(d+'-'+b)}" aria-label="週${DOW[d-1]} ${h}:00 到 ${h+2}:00"></button>`).join('')).join('');$('#wn').textContent=!sl.length?'還沒有選時段':sl.length<3?`選了 ${sl.length} 格，再多選幾格會比較容易配對`:`每週有 ${sl.length*2} 小時可以安排`;if(f)$(f)?.focus({preventScroll:true});sum()};
+ const rd=()=>({g:vals('g')[0],a1:+$('#a1').value,a2:+$('#a2').value,city:vals('city'),edu:vals('edu')[0],mar:vals('mar'),smoke:vals('smoke')[0],aim:vals('aim')[0],tags:vals('tags'),sl,off:no,pl:vals('pl').map(x=>SEAT.indexOf(x)),way:vals('way'),len:vals('len')[0],note:$('#nt').value.trim()});
+ function sum(){const o=rd();$('#er').textContent='';$('#sm').innerHTML=[['有空時段',sl.length?`${kind(sl)}，共 ${sl.length} 格`:'尚未選擇'],['不行的日子',no.length?no.length+' 天':'沒有'],['想認識',`${o.g||''} ${o.a1}–${o.a2} 歲`],['居住地',o.city.join('、')||'都可以'],['期待',o.aim||''],['地點',o.pl.map(i=>SEAT[i]).join('、')||'尚未選擇'],['方式',`${o.way.join('、')||'顧問建議'}，${o.len}`]].map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}
+ const flip=a=>{const all=a.every(x=>sl.includes(x));sl=all?sl.filter(x=>!a.includes(x)):[...new Set([...sl,...a])]};wk();
+ $('#wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;if(x.x)flip([x.x]);else flip(x.col?cells([x.col],[0,1,2,3,4,5]):cells(ALL,[x.row]));wk(x.x?`[data-x="${x.x}"]`:x.col?`[data-col="${x.col}"]`:`[data-row="${x.row}"]`)};
+ $('#pr').onclick=e=>{const b=e.target.closest('button');if(b){sl=b.dataset.pre?[...PRE[b.dataset.pre][2]]:[];wk()}};
+ $('#of').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.o;no=no.includes(d)?no.filter(x=>x!==d):[...no,d];b.setAttribute('aria-pressed',no.includes(d));sum()};
+ $('#df').onchange=sum;$('#df').onsubmit=e=>{e.preventDefault();const o=rd(),er=!sl.length?'請至少選一格有空的時段':o.a1>o.a2?'最小年齡不能大於最大年齡':!o.mar.length?'請選擇可以接受的婚姻狀況':!o.pl.length?'請至少選一個見面地點':'';if(er){$('#er').textContent=er;$(!sl.length?'#wk .c':o.a1>o.a2?'#a1':!o.mar.length?'[name=mar]':'[name=pl]').focus();return}
+  S.last=o;if(was)Object.assign(was,o,{st:'new',props:null,date:'',t:''});else S.dates.unshift({id:uid(),no:'R-'+(1025+S.dates.length),st:'new',...o});save();done=was?'排約已更新，顧問會重新配對':'排約送出了，顧問開始配對';location.hash='me'}}
+// 找出雙方都有空的日期，提出最多三個
+function propose(d,c){const out=[],both=d.sl.filter(x=>c.includes(x));for(let i=3;i<28&&out.length<3;i++){const dt=iso(add(new Date(),i)),w=D(dt).getDay()||7;if(d.off?.includes(dt))continue;const b=both.filter(x=>+x[0]===w);if(!b.length)continue;const h=BAND[+b[out.length%b.length][2]]+(d.len==='2 小時'?0:out.length%2),t=h+':00';if(!mineAt(dt,t,d.id))out.push({date:dt,t,seat:d.pl[out.length%d.pl.length]})}return out}
+/* ═════ 8. 顧問諮詢 ═════ */
+function vConsult(pre){const st={date:'',t:''};let w=CON[pre]?+pre:0;V.innerHTML=`<div class="in page"><h1 tabindex="-1">預約顧問諮詢</h1><p>第一次諮詢免費，約 50 分鐘。可以到店，也可以用視訊，最晚 21:00 開始。</p><div class="two" style="margin-top:22px"><div><span class="lab">選一位顧問</span><div class="opt">${CON.map((s,i)=>`<label><input type="radio" name="w" value="${i}" ${i===w?'checked':''}>${bust(s.look).replace('class="bust"','width="66" height="60" style="border-radius:8px;flex:none"')}<span><b>${s.x}顧問，${s.a}:00–${s.b}:00</b>${s.d}</span></label>`).join('')}</div><span class="lab">諮詢方式</span><div class="pick" style="margin-bottom:22px">${[...SHOPS,'視訊'].map((s,i)=>`<label><input type="radio" name="m" value="${s}" ${i?'':'checked'}>${s}</label>`).join('')}</div><div id="pk"></div><label class="f"><span>想聊的主題 <small>選填</small></span><select id="tp">${opts(['第一次加入，想了解流程','不確定想找什麼樣的人','約會後不知道怎麼繼續','再婚或有小孩的考量','調整自我介紹與照片'],'','都可以')}</select></label></div><aside class="box"><h2>預約內容</h2><dl class="rows"><div><dt>顧問</dt><dd id="c1"></dd></div><div><dt>方式</dt><dd id="c2"></dd></div><div><dt>時間</dt><dd id="c3"></dd></div><div><dt>費用</dt><dd>免費</dd></div></dl><div class="acts"><button class="btn" id="go" style="width:100%"></button></div></aside></div></div>`;
+ const m=()=>$('[name=m]:checked').value,up=()=>{$('#c1').textContent=CON[w].x+'顧問';$('#c2').textContent=m();$('#c3').textContent=st.t?`${day(st.date)} ${st.t}`:'尚未選擇';$('#go').disabled=!st.t;$('#go').textContent=st.t?'確認預約':'先選時段'},pk=()=>picker($('#pk'),w,st,up);pk();
+ V.onchange=e=>{if(e.target.name==='w'){w=+e.target.value;st.t='';pk()}else if(e.target.name==='m')up()};
+ $('#go').onclick=()=>{if(!need())return;S.cons.unshift({id:uid(),w,m:m(),date:st.date,t:st.t,tp:$('#tp').value});save();done='顧問諮詢預約好了';location.hash='me'}}
+/* ═════ 9. 方案 ═════ */
+function vPlans(){V.innerHTML=`<div class="in page"><h1 tabindex="-1">方案費用</h1><p>價格、次數和效期都寫在這裡，沒有另外的建檔費或介紹費。</p><div class="plans">${PLAN.map((p,i)=>`<div class="pl ${i===1?'hot':''}"><h2>${p.n}</h2><div class="m">${money(p.p)}</div><p class="tiny">${p.s}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-p="${p.id}" ${S.me&&S.plan===p.id?'disabled':''}>${S.me&&S.plan===p.id?'目前方案':'選擇'+p.n}</button></div>`).join('')}</div><div class="sec"><h2>付款前先看這三點</h2><ul class="dot"><li>對方婉拒、你自己取消，都不扣排約次數</li><li>7 天內沒有使用可以全額退費，之後依未使用次數退費</li><li>到期前會用 Email 提醒，不會自動續約扣款</li></ul></div></div>`;
+ $$('[data-p]').forEach(b=>b.onclick=()=>{if(!need())return;const p=PLAN.find(x=>x.id===b.dataset.p);if(p.q<spent()){toast('已使用的次數超過這個方案，無法更換');return}ask(`改成${p.n}？`,p.p?`費用 ${money(p.p)}，共 ${p.q} 次排約。這是範例，按下確認不會真的收費。`:'會改回免費的體驗會員。','確認方案',()=>{S.plan=p.id;save();done=`已經改成${p.n}`;location.hash='me'})})}
+/* ═════ 10. 註冊 ═════ */
+const FD=[['nm','稱呼',v=>v.length>=2||'請填寫稱呼，例如林小姐'],['bd','生日',v=>{if(!v)return'請選擇生日';const a=ageOf(v);return a<18?'年滿 18 歲才能加入':a>100?'請確認生日是否正確':true}],['ph','手機',v=>/^09\d{8}$/.test(v.replace(/\D/g,''))||'請填 09 開頭的 10 碼手機號碼'],['em','Email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||'Email 格式不正確'],['city','居住縣市',v=>!!v||'請選擇縣市'],['job','職業',v=>!!v||'請填寫職業'],['bio','自我介紹',()=>true]];
+function ageOf(s){const b=D(s),n=new Date();return n.getFullYear()-b.getFullYear()-(n<new Date(n.getFullYear(),b.getMonth(),b.getDate())?1:0)}
+function vJoin(edit){const d=S.draft||S.me||{g:'',like:'',tags:[]};const rad=(n,a,v)=>`<div class="pick">${a.map(x=>`<label><input type="radio" name="${n}" value="${x[0]}" ${v===x[0]&&v!==''?'checked':''}>${x[1]}</label>`).join('')}</div>`,inp=(k,ty,ph,ac,ex='')=>`<label class="f"><span>${FD.find(f=>f[0]===k)[1]}</span><input id="i-${k}" type="${ty}" placeholder="${ph}" autocomplete="${ac}" value="${esc(d[k])}" ${ex}></label>`;
+ V.innerHTML=`<div class="in page"><h1 tabindex="-1">${edit?'修改會員資料':'免費註冊'}</h1><p style="margin-bottom:8px">${edit?'改好之後，顧問會看到新的資料。':'大約一分鐘。資料只存在這台裝置，方便你試用。'}</p>${edit?'':'<button class="btn sub sm" id="demo" type="button" style="margin:10px 0 6px">不想填？用示範會員直接試用</button>'}<form class="form" id="jf" novalidate><h2>基本資料</h2><div class="w" id="b-g"><span class="lab">我是</span>${rad('g',[['女','女生'],['男','男生']],d.g)}</div>${inp('nm','text','例如：林小姐','nickname','maxlength="20"')}${inp('bd','date','','bday')}${inp('ph','tel','0912-345-678','tel')}${inp('em','email','name@example.com','email')}<label class="f"><span>居住縣市</span><select id="i-city">${opts(CITY,d.city,'請選擇')}</select></label>${inp('job','text','例如：設計師','off','maxlength="20"')}
+ <h2>想認識的人</h2><div class="w" id="b-like"><span class="lab">性別</span>${rad('like',[['女','女生'],['男','男生'],['都','都可以']],d.like)}</div><div class="w" id="b-tags"><span class="lab">我的興趣，至少選三個</span><div class="pick">${TAGS.map(t=>`<label><input type="checkbox" name="tags" value="${t}" ${d.tags?.includes(t)?'checked':''}>${t}</label>`).join('')}</div></div><label class="f w"><span>自我介紹 <small>選填</small></span><textarea id="i-bio" rows="3" maxlength="200" placeholder="平常放假都在做什麼？">${esc(d.bio)}</textarea></label>${edit?'':`<div class="w" id="b-ok"><label class="ck"><input type="checkbox" id="ok"><span>我年滿 18 歲、目前單身，並同意由顧問核對身分後安排見面</span></label></div>`}<div class="w acts"><button class="btn">${edit?'儲存':'完成註冊'}</button></div></form></div>`;
+ const f=$('#jf'),rd=()=>{const o={g:$('[name=g]:checked')?.value||'',like:$('[name=like]:checked')?.value||'',tags:$$('[name=tags]:checked').map(x=>x.value)};for(const k of FD)o[k[0]]=$('#i-'+k[0]).value.trim();return o};
+ const mark=(box,r)=>{$('.err',box)?.remove();box.classList.toggle('bad',r!==true);if(r!==true)box.insertAdjacentHTML('beforeend',`<span class="err">${r}</span>`);return r===true};
+ f.oninput=e=>{if(!edit){S.draft=rd();save()}const b=e.target.closest('.bad');if(b){const k=FD.find(x=>'i-'+x[0]===e.target.id);if(!k||k[2](e.target.value.trim())===true){if(b.id!=='b-tags'||$$('[name=tags]:checked').length>2)mark(b,true)}}};
+ const fin=o=>{S.me=o;S.draft=null;const n=S.next||'date';S.next='';save();toast(edit?'資料已更新':`歡迎，${o.nm}`);location.hash=edit?'me':n};
+ f.onsubmit=e=>{e.preventDefault();const o=rd(),r=[mark($('#b-g'),!!o.g||'請選擇性別'),...FD.map(k=>mark($('#i-'+k[0]).closest('.f'),k[2](o[k[0]]))),mark($('#b-like'),!!o.like||'請選擇想認識的性別'),mark($('#b-tags'),o.tags.length>2||'請至少選三個興趣'),edit||mark($('#b-ok'),$('#ok').checked||'要勾選才能完成註冊')];if(r.every(Boolean))fin(o);else $('.bad input,.bad select')?.focus()};
+ if($('#demo'))$('#demo').onclick=()=>fin({g:'女',nm:'示範會員',bd:`${new Date().getFullYear()-30}-01-01`,ph:'0900-000-000',em:'demo@example.com',city:'臺北市',job:'行銷企劃',like:'男',tags:['咖啡','爬山','電影','料理'],bio:'第一次用交友中心，想慢慢認識人。'})}
+/* ═════ 11. 會員中心 ═════ */
+let done='';const ST={new:['顧問配對中','wait'],prop:['顧問找到人了，請選一個時間','ok'],wait:['已選時間，等對方確認','wait'],ok:['見面已確認','ok'],no:['已取消，次數退回','no'],done:['已見面','ok']},live=d=>['new','prop','wait','ok'].includes(d.st);
+const cal=d=>`<div class="cal">${D(d).getMonth()+1} 月<b>${D(d).getDate()}</b>週${WK[D(d).getDay()]}</div>`;
+function vMe(){if(!S.me){V.innerHTML=`<div class="in page"><h1 tabindex="-1">會員中心</h1><div class="none" style="margin-top:18px"><h3>還沒有註冊</h3><p>註冊後，活動、排約和諮詢都會集中在這裡。</p><div class="acts"><a class="btn" href="#join">免費註冊</a></div></div></div>`;return}
+ const m=done;done='';const dl=S.dates.map(d=>{const k=ST[d.st];return`<li class="it">${d.date?cal(d.date):'<div class="cal">日期<b>？</b>配對中</div>'}<div><h3>排約 ${d.no}</h3><p>${d.date?`${day(d.date)} ${d.t}，${SEAT[d.seat]}`:`${kind(d.sl)}，想認識 ${d.g} ${d.a1}–${d.a2} 歲`}</p><p class="s ${k[1]}">${k[0]}${d.fb?`，你的回覆：${esc(d.fb)}`:''}</p>${d.st==='prop'?`<div class="slots" style="margin:10px 0 0;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${d.props.map((p,i)=>`<button data-pk="${d.id}|${i}">${day(p.date)} ${p.t}<br>${SEAT[p.seat]}</button>`).join('')}</div>`:''}</div><div class="acts">${d.st==='prop'?`<button class="btn sub sm" data-re="${d.id}">都不方便</button>`:''}${d.st==='ok'?`<a class="btn sub sm" target="_blank" rel="noopener" href="${gcal('兩張椅子見面',d.date,d.t,later(d.t,d.len==='2 小時'?2:1),SEAT[d.seat])}">加入 Google 日曆</a>`:''}${live(d)?`<a class="btn sub sm" href="#date-${d.id}">改時段或條件</a><button class="btn sub sm" data-c="${d.id}">取消</button>`:d.st==='done'&&!d.fb?`<button class="btn sm" data-fb="想再見面" data-i="${d.id}">想再見面</button><button class="btn sub sm" data-fb="先當朋友" data-i="${d.id}">先當朋友</button><button class="btn sub sm" data-fb="不太適合" data-i="${d.id}">不太適合</button>`:''}</div></li>`}).join('');
+ const el2=S.evs.map(x=>{const e=evt(x.id);return`<li class="it">${cal(x.date)}<div><h3>${e.t}</h3><p>${day(x.date)} ${e.s}–${e.e}，${e.place}</p><p class="s ok">報名成功，現場付款 ${money(x.fee)}</p></div><div class="acts"><a class="btn sub sm" target="_blank" rel="noopener" href="${gcal(e.t,x.date,e.s,e.e,e.place)}">加入 Google 日曆</a><button class="btn sub sm" data-ce="${x.id}|${x.date}">取消</button></div></li>`}).join('');
+ const cl=S.cons.map(c=>`<li class="it">${cal(c.date)}<div><h3>${CON[c.w].x}顧問諮詢</h3><p>${day(c.date)} ${c.t}，${c.m}</p>${c.tp?`<p>主題：${esc(c.tp)}</p>`:''}</div><div class="acts"><a class="btn sub sm" target="_blank" rel="noopener" href="${gcal(CON[c.w].x+'顧問諮詢',c.date,c.t,later(c.t),c.m)}">加入 Google 日曆</a><button class="btn sub sm" data-cc="${c.id}">取消</button></div></li>`).join(''),em=(t,p,h,b)=>`<div class="none"><h3>${t}</h3><p>${p}</p><div class="acts"><a class="btn sm" href="#${h}">${b}</a></div></div>`;
+ V.innerHTML=`<div class="in page"><h1 tabindex="-1">${esc(S.me.nm)}，你好</h1><p>${plan().n}，${S.me.city}，${ageOf(S.me.bd)} 歲</p>${m?`<div class="yay"><h2>${esc(m)}</h2><p>試用時可以到<a href="#admin">顧問後台示範</a>，自己扮演顧問來處理。</p></div>`:''}<div class="stat"><div><b>${quota()}</b>剩餘排約</div><div><b>${S.dates.filter(live).length}</b>進行中的排約</div><div><b>${S.evs.length}</b>報名的活動</div><div><b>${S.cons.length}</b>顧問諮詢</div></div>
+ <h2>一對一排約</h2>${dl?`<ul>${dl}</ul>`:em('還沒有排約','勾選有空的時段和想認識的條件，剩下交給顧問。','date','開始排約')}<div class="sec"><h2>聯誼活動</h2>${el2?`<ul>${el2}</ul>`:em('還沒有報名活動','不想一開始就一對一，可以先參加團體活動。','events','看聯誼活動')}</div><div class="sec"><h2>顧問諮詢</h2>${cl?`<ul>${cl}</ul>`:em('還沒有預約諮詢','第一次諮詢免費，可以到店或視訊。','consult','預約顧問')}</div><div class="acts" style="margin-top:36px"><a class="btn sub sm" href="#edit">修改會員資料</a><a class="btn sub sm" href="#plans">更換方案</a><button class="btn sub sm" id="out">清除試用資料</button></div></div>`;
+ V.onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.c)ask('要取消這次見面嗎？','已經約好的對象會收到通知，排約次數會退回。','取消見面',()=>{S.dates.find(d=>d.id===x.c).st='no';save();vMe();toast('已取消，次數退回了')});
+  if(x.pk){const[i,n]=x.pk.split('|'),d=S.dates.find(a=>a.id===i),p=d.props[n];if(mineAt(p.date,p.t,d.id)){toast('這個時間你已經有其他預約了');return}Object.assign(d,p,{st:'wait'});save();vMe();toast('選好了，等對方確認')}
+  if(x.re){const d=S.dates.find(a=>a.id===x.re);d.st='new';d.props=null;save();vMe();toast('已告訴顧問，會重新提出時間')}
+  if(x.ce)ask('要取消活動報名嗎？','名額會讓給候補的人。','取消報名',()=>{S.evs=S.evs.filter(v=>v.id+'|'+v.date!==x.ce);save();vMe();toast('已取消報名')});
+  if(x.cc)ask('要取消顧問諮詢嗎？','之後隨時可以重新預約。','取消諮詢',()=>{S.cons=S.cons.filter(c=>c.id!==x.cc);save();vMe();toast('已取消諮詢')});
+  if(x.fb){S.dates.find(d=>d.id===x.i).fb=x.fb;save();vMe();toast('謝謝你的回覆，只有顧問看得到')}
+  if(b.id==='out')ask('要清除試用資料嗎？','會員資料、排約和報名紀錄都會刪除。','全部清除',()=>{const o=S.other;S={...NEW,other:o,dates:[],evs:[],cons:[]};save();location.hash='home';toast('試用資料已清除')})}}
+/* ═════ 12. 顧問後台：只顯示編號，不顯示個人資料 ═════ */
+let ad='date';const CAND=[['M-204','night'],['M-311','week'],['M-127','day'],['M-268','mix']];
+const cases=()=>[...S.dates.map(d=>({...d,mine:1})),...S.other],find=i=>[...S.dates,...S.other].find(d=>d.id===i);
+const tb=(h,r)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map((x,i)=>`<td data-l="${h[i]}"><span>${x}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function vAdmin(){const all=cases(),T=[['date','排約'],['ev','活動名額'],['con','諮詢'],['staff','員工班表']];let b='';
+ if(ad==='date')b=tb(['案件','可見面時段','見面時間','狀態','處理'],all.map(d=>[d.no+(d.mine?'（你的）':''),`${kind(d.sl)}，${d.sl.length} 格`,d.date?`${day(d.date)} ${d.t}，${SEAT[d.seat]}`:'尚未安排',`<span class="s ${ST[d.st][1]}">${d.st==='prop'?'等會員選時間':ST[d.st][0]}</span>`,d.st==='new'?`<a class="btn sm" href="#case-${d.id}">開始配對</a>`:d.st==='wait'?`<span class="tags"><button class="btn sm" data-a="ok|${d.id}">對方確認</button><button class="btn sub sm" data-a="new|${d.id}">對方不行</button></span>`:d.st==='ok'?`<button class="btn sub sm" data-a="done|${d.id}">標記已見面</button>`:'不需處理']));
+ if(ad==='ev')b=tb(['活動','日期','男生','女生','預估收入'],EVENTS.map(e=>{const x=S.evs.find(v=>v.id===e.id&&v.date===e.date),m=e.m[0]+(x&&(!e.f||x.g==='男')?1:0),f=e.f&&e.f[0]+(x&&x.g==='女'?1:0);return[e.t,day(e.date),e.f?`${m} / ${e.m[1]}`:`不分性別 ${m} / ${e.m[1]}`,e.f?`${f} / ${e.f[1]}`:'不分性別',money((e.m[0]+(e.f?e.f[0]:0))*e.fee+(x?x.fee:0))]}));
+ if(ad==='con')b=tb(['會員','顧問','方式','時間','主題'],[...S.cons.map(c=>['你的預約',CON[c.w].x+'顧問',c.m,`${day(c.date)} ${c.t}`,esc(c.tp||'都可以')]),...[[1,'M-118','臺中店'],[2,'M-196','臺北店'],[4,'M-240','視訊']].map(([w,m,p])=>{for(let i=2;i<12;i++){const d=iso(add(new Date(),i)),t=TIMES.slice().reverse().find(t=>open(w,d,t));if(t)return[m,CON[w].x+'顧問',p,`${day(d)} ${t}`,'一般諮詢']}})]);
+ if(ad==='staff')b='<div class="ros">'+tb(['姓名','職稱','據點',...DOW.map(x=>'週'+x)],STAFF.map(p=>[p.n,p.r,p.at,...ALL.map(d=>p.off.includes(d%7)?'休':p.a+'–'+p.b)]))+'</div>';
+ V.innerHTML=`<div class="in page"><h1 tabindex="-1">顧問後台</h1><p>範例開放直接操作，處理後會員中心會同步更新。正式網站需要登入，這裡只顯示編號，不顯示個人資料。</p><div class="stat"><div><b>${all.filter(d=>d.st==='new').length}</b>等待配對</div><div><b>${all.filter(d=>['prop','wait'].includes(d.st)).length}</b>等待回覆</div><div><b>${all.filter(d=>d.st==='ok').length}</b>已確認見面</div><div><b>${EVENTS.length}</b>開放中的活動</div></div><div class="tabs">${T.map(t=>`<button data-tab="${t[0]}" aria-pressed="${t[0]===ad}">${t[1]}</button>`).join('')}</div>${b}</div>`;
+ V.onclick=e=>{const x=e.target.closest('button')?.dataset;if(!x)return;if(x.tab){ad=x.tab;vAdmin();$(`[data-tab=${ad}]`).focus({preventScroll:true})}if(x.a){const[s,i]=x.a.split('|'),d=find(i);d.st=s;if(s==='new'){d.date=d.t='';d.props=null}save();vAdmin();toast({ok:'已確認，雙方會收到通知',new:'已退回配對，請重新找時間',done:'已標記，會員可以填寫回饋'}[s])}}}
+function vCase(id){const d=find(id);if(!d||d.st!=='new')return location.hash='admin';const rk=CAND.map(c=>({no:c[0],sl:PRE[c[1]][2],k:PRE[c[1]][0]})).map(c=>({...c,n:c.sl.filter(x=>d.sl.includes(x)).length})).sort((a,b)=>b.n-a.n);let c=rk[0];
+ const dr=()=>{const pr=propose({...d,pl:d.pl||[0]},c.sl);V.innerHTML=`<div class="in page"><a class="link" href="#admin">回到顧問後台</a><h1 tabindex="-1">${d.no} 配對</h1><p>${kind(d.sl)}${d.g?`，想認識 ${d.g} ${d.a1}–${d.a2} 歲，${d.aim}`:''}</p><div class="two" style="margin-top:22px"><div><h2 style="font-size:24px">兩個人都有空的時間</h2><div class="wk"><i class="h"></i>${DOW.map(x=>`<i class="h">${x}</i>`).join('')}${BAND.map((h,b)=>`<i class="h">${h}–${h+2}</i>`+ALL.map(w=>{const k=w+'-'+b,a=d.sl.includes(k),z=c.sl.includes(k);return`<i class="${a&&z?'ab':a?'a':z?'b':''}">${a&&z?'可約':''}</i>`}).join('')).join('')}</div><div class="key"><span style="--k:var(--green)">雙方都有空</span><span style="--k:var(--sun)">只有會員有空</span><span style="--k:var(--blush)">只有對方有空</span></div></div>
+ <aside class="box"><h2>符合條件的對象</h2><div class="opt">${rk.map(x=>`<label><input type="radio" name="cd" value="${x.no}" ${x===c?'checked':''}><span><b>${x.no}</b>${x.k}，重疊 ${x.n} 格</span></label>`).join('')}</div>${pr.length?`<span class="lab">會提出的時間</span><ul class="dot">${pr.map(p=>`<li>${day(p.date)} ${p.t}，${SEAT[p.seat]}</li>`).join('')}</ul>`:'<p class="err">兩個人沒有共同時段，請換一位對象。</p>'}<div class="acts"><button class="btn" id="sd" style="width:100%" ${pr.length?'':'disabled'}>把時間傳給會員</button></div></aside></div></div>`;
+ $$('[name=cd]').forEach(i=>i.onchange=()=>{c=rk.find(x=>x.no===i.value);dr();$('[name=cd]:checked').focus({preventScroll:true})});
+ $('#sd').onclick=()=>{const m=S.dates.includes(d);d.props=pr;d.st='prop';if(!m){Object.assign(d,pr[0],{st:'wait'})}save();location.hash='admin';toast(m?'已傳送，請到會員中心選時間':'已傳送，會員選好時間了')}};dr()}
+/* ═════ 13. 換頁 ═════ */
+function miss(){V.innerHTML='<div class="in page"><div class="none"><h3>找不到這個頁面</h3><p>可能已經結束或移除了。</p><div class="acts"><a class="btn sm" href="#home">回首頁</a></div></div></div>'}
+let began=0;
+function go(){const h=location.hash.slice(1)||'home',[k,...r]=h.split('-'),id=r.join('-');V.onclick=V.onchange=null;if($('#dlg').open)$('#dlg').close();
+ const R={home:vHome,events:vEvents,e:()=>vEvent(id),date:()=>vDate(id),team:vTeam,case:()=>vCase(id),consult:()=>vConsult(id),plans:vPlans,join:()=>S.me?location.hash='me':vJoin(),edit:()=>S.me?vJoin(1):location.hash='join',me:vMe,admin:vAdmin};(R[k]||vHome)();
+ const n={e:'events',edit:'me'}[k]||k;$$('[data-n]').forEach(a=>a.dataset.n===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#who').hidden=!!S.me;{const c=$('nav [aria-current]'),n=$('nav');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-60}
+ if(began){scrollTo({top:0,behavior:'instant'});$('h1',V)?.focus({preventScroll:true})}began=1}
+addEventListener('hashchange',go);go();
+}
+</script>
+</body></html>
